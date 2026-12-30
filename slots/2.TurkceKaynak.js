@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 2. Türkçe Kaynak (2.TurkceKaynak)
+// Sabit Slot Calistirici — 2. Yerli Kaynak (2.TurkceKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
   var SLOT_ID = "2.TurkceKaynak";
-  var DISPLAY_NAME = "2. Türkçe Kaynak";
+  var DISPLAY_NAME = "2. Yerli Kaynak";
   var POOL_ID = "turkish";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"2.TurkceKaynak","poolId":"turkish","displayName":"2. Türkçe Kaynak","active":true,"source":{"id":"bigbull_tr__hdfilmizlebest","name":"HDFilmizleBest (BigBull TR)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdfilmizlebest.js","addonRoot":null,"providerId":"bigbull_tr__hdfilmizlebest","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":5,"seriesMaxStreams":5,"trHighQualityMovie":3,"trDubAudioMovie":2,"trHighQualitySeries":3,"trDubAudioSeries":2},"telemetry":{"effectiveMs":4958,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":1,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":null,"avgBitrateMbps":2.5,"durationSec":10143.8,"videoCodec":"hls","audioCodec":null,"fake4k":false}}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"2.TurkceKaynak","poolId":"turkish","displayName":"2. Yerli Kaynak","active":true,"source":{"id":"bigbull_tr__hdfilmizlebest","name":"HDFilmizleBest (BigBull TR)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdfilmizlebest.js","addonRoot":null,"providerId":"bigbull_tr__hdfilmizlebest","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":5,"seriesMaxStreams":5,"trHighQualityMovie":3,"trDubAudioMovie":2,"trHighQualitySeries":3,"trDubAudioSeries":2},"telemetry":{"effectiveMs":3965,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":1,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":null,"avgBitrateMbps":2.5,"durationSec":10143.8,"videoCodec":"hls","audioCodec":null,"fake4k":false}}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);

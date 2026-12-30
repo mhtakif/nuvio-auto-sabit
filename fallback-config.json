@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T21:18:41.900Z",
+  "generatedAt": "2026-12-30T21:42:30.115Z",
   "publicDistRepo": "mhtakif/nuvio-auto-sabit",
   "quotas": {
     "strictTotal": 50,
@@ -42,16 +42,14 @@
   "emptySlots": {
     "movie": {
       "http4k": 3,
-      "quality1080p": 1,
-      "turkish": 10
+      "turkish": 9
     },
     "series": {
       "http4k": 6,
-      "quality1080p": 5,
       "turkish": 9
     },
-    "totalMovieEmpty": 14,
-    "totalSeriesEmpty": 20
+    "totalMovieEmpty": 12,
+    "totalSeriesEmpty": 15
   },
   "pools": {
     "torrent4k": {
@@ -64,8 +62,8 @@
       "coveredSeries": 18,
       "activeIds": [
         "pipe",
-        "peerflix",
         "omnistream",
+        "peerflix",
         "guirepo_torrents"
       ],
       "standbyIds": [],
@@ -92,12 +90,11 @@
       ],
       "standbyIds": [
         "mhta_4k__mhta_4k_bikiniflix",
-        "phuanh_4k__movy",
         "mhta_4k__mhta_ai_vumeto",
         "mhta_4k__mhta_4k_sweetfox",
+        "phuanh_4k__movy",
         "mhta_4k__mhta_ai_pencarimovie",
         "sa7ani_cb__dahmermovies",
-        "sa7ani_cb__dahmermovies_tv",
         "sa7ani_cb__vegamovies"
       ],
       "quarantinedIds": [
@@ -109,6 +106,7 @@
         "sa7ani_cb__hdplay4u",
         "sa7ani_cb__castle",
         "sa7ani_cb__desiflix",
+        "phuanh_4k__7movies",
         "phuanh_4k__flystream",
         "nuvio_aio__4khdhub",
         "nuvio_aio__showbox",
@@ -124,7 +122,7 @@
         "yoruix_4k__moviebox"
       ],
       "deadIds": [
-        "phuanh_4k__7movies",
+        "sa7ani_cb__dahmermovies_tv",
         "nuvio_aio__uhdmovies",
         "nuvio_aio__1shows",
         "yoruix_4k__uhdmovies",
@@ -139,8 +137,8 @@
       "slotCount": 2,
       "movieTarget": 6,
       "seriesTarget": 6,
-      "coveredMovie": 5,
-      "coveredSeries": 1,
+      "coveredMovie": 6,
+      "coveredSeries": 6,
       "activeIds": [
         "bigbull_premium",
         "phuanh_direct__movy"
@@ -148,11 +146,11 @@
       "standbyIds": [],
       "quarantinedIds": [
         "phuanh_direct__flystream",
+        "phuanh_direct__7movies",
         "yoruix_providers__4khdhub",
         "yoruix_providers__netmirror"
       ],
       "deadIds": [
-        "phuanh_direct__7movies",
         "yoruix_providers__uhdmovies",
         "yoruix_providers__moviesmod",
         "yoruix_providers__dahmermovies",
@@ -165,7 +163,7 @@
       "slotCount": 5,
       "movieTarget": 18,
       "seriesTarget": 18,
-      "coveredMovie": 8,
+      "coveredMovie": 9,
       "coveredSeries": 9,
       "activeIds": [
         "bigbull_tr__filmizyon",
@@ -176,9 +174,9 @@
       ],
       "standbyIds": [
         "bigbull_tr__hdfilmdelisi",
-        "bigbull_tr__dizilab",
         "bigbull_tr__dizirella",
-        "bigbull_tr__kultfilmler"
+        "bigbull_tr__kultfilmler",
+        "bigbull_tr__dizilab"
       ],
       "quarantinedIds": [
         "bigbull_tr__filmania",
@@ -229,10 +227,10 @@
       },
       "quotas": {
         "movieMaxStreams": 10,
-        "seriesMaxStreams": 8
+        "seriesMaxStreams": 9
       },
       "telemetry": {
-        "effectiveMs": 5156,
+        "effectiveMs": 381,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -246,41 +244,6 @@
       "slotId": "2.4kTorrentKaynak",
       "poolId": "torrent4k",
       "displayName": "2. Torrent Kaynak",
-      "active": true,
-      "source": {
-        "id": "peerflix",
-        "name": "Peerflix",
-        "kind": "stremio",
-        "url": "https://peerflix.mov/manifest.json",
-        "addonRoot": "https://peerflix.mov",
-        "providerId": "peerflix",
-        "idPrefixes": [
-          "tt"
-        ],
-        "supportedTypes": [
-          "movie",
-          "series"
-        ]
-      },
-      "quotas": {
-        "movieMaxStreams": 1,
-        "seriesMaxStreams": 2
-      },
-      "telemetry": {
-        "effectiveMs": 177,
-        "speedSource": "runner_ip",
-        "moviePass": 2,
-        "movieTotal": 2,
-        "seriesPass": 2,
-        "seriesTotal": 2,
-        "geoBlockedTrusted": false,
-        "mediaProbe": null
-      }
-    },
-    "3.4kTorrentKaynak": {
-      "slotId": "3.4kTorrentKaynak",
-      "poolId": "torrent4k",
-      "displayName": "3. Torrent Kaynak",
       "active": true,
       "source": {
         "id": "omnistream",
@@ -304,7 +267,42 @@
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 1018,
+        "effectiveMs": 174,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 2,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false,
+        "mediaProbe": null
+      }
+    },
+    "3.4kTorrentKaynak": {
+      "slotId": "3.4kTorrentKaynak",
+      "poolId": "torrent4k",
+      "displayName": "3. Torrent Kaynak",
+      "active": true,
+      "source": {
+        "id": "peerflix",
+        "name": "Peerflix",
+        "kind": "stremio",
+        "url": "https://peerflix.mov/manifest.json",
+        "addonRoot": "https://peerflix.mov",
+        "providerId": "peerflix",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "series"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 1,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 245,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -336,10 +334,10 @@
       },
       "quotas": {
         "movieMaxStreams": 3,
-        "seriesMaxStreams": 5
+        "seriesMaxStreams": 4
       },
       "telemetry": {
-        "effectiveMs": 1471,
+        "effectiveMs": 916,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -374,7 +372,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1462,
+        "effectiveMs": 1293,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -418,7 +416,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1650,
+        "effectiveMs": 1198,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -462,7 +460,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1761,
+        "effectiveMs": 1595,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -505,7 +503,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1683,
+        "effectiveMs": 2142,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -549,11 +547,11 @@
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 5369,
+        "effectiveMs": 5179,
         "speedSource": "runner_ip",
-        "moviePass": 2,
+        "moviePass": 1,
         "movieTotal": 2,
-        "seriesPass": 2,
+        "seriesPass": 1,
         "seriesTotal": 2,
         "geoBlockedTrusted": false,
         "mediaProbe": {
@@ -589,22 +587,22 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 3,
-        "seriesMaxStreams": 3
+        "movieMaxStreams": 4,
+        "seriesMaxStreams": 4
       },
       "telemetry": {
-        "effectiveMs": 886,
+        "effectiveMs": 2223,
         "speedSource": "runner_ip",
-        "moviePass": 1,
+        "moviePass": 2,
         "movieTotal": 2,
-        "seriesPass": 0,
+        "seriesPass": 2,
         "seriesTotal": 2,
         "geoBlockedTrusted": false,
         "mediaProbe": {
           "status": "VERIFIED",
           "verified": true,
           "realResolution": "4K",
-          "avgBitrateMbps": 5.34,
+          "avgBitrateMbps": 8.96,
           "durationSec": 10142.6,
           "videoCodec": "h264",
           "audioCodec": "aac",
@@ -615,7 +613,7 @@
     "1.TurkceKaynak": {
       "slotId": "1.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "1. Türkçe Kaynak",
+      "displayName": "1. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__filmizyon",
@@ -641,7 +639,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3598,
+        "effectiveMs": 4341,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
@@ -654,7 +652,7 @@
     "2.TurkceKaynak": {
       "slotId": "2.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "2. Türkçe Kaynak",
+      "displayName": "2. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__hdfilmizlebest",
@@ -680,7 +678,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 4958,
+        "effectiveMs": 3965,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -702,7 +700,7 @@
     "3.TurkceKaynak": {
       "slotId": "3.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "3. Türkçe Kaynak",
+      "displayName": "3. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__setfilmizle",
@@ -728,7 +726,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 4717,
+        "effectiveMs": 5428,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -750,7 +748,7 @@
     "4.TurkceKaynak": {
       "slotId": "4.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "4. Türkçe Kaynak",
+      "displayName": "4. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__hdfilmcehennemi2",
@@ -776,7 +774,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3855,
+        "effectiveMs": 4779,
         "speedSource": "runner_ip",
         "moviePass": 1,
         "movieTotal": 2,
@@ -798,7 +796,7 @@
     "5.TurkceKaynak": {
       "slotId": "5.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "5. Türkçe Kaynak",
+      "displayName": "5. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__rectv",
@@ -824,9 +822,9 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 6227,
+        "effectiveMs": 5271,
         "speedSource": "runner_ip",
-        "moviePass": 0,
+        "moviePass": 1,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
@@ -836,7 +834,7 @@
           "verified": true,
           "realResolution": null,
           "avgBitrateMbps": null,
-          "durationSec": 3689.6,
+          "durationSec": 9948.1,
           "videoCodec": "hls",
           "audioCodec": null,
           "fake4k": false
