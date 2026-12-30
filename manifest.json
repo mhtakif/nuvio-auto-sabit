@@ -1,12 +1,12 @@
 {
   "name": "Nuvio Auto Sabit",
   "version": "1.0.0",
-  "description": "15 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2026-12-30T15:03:26.785Z)",
+  "description": "15 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2026-12-30T21:03:09.151Z)",
   "author": "mhtakif",
   "scrapers": [
     {
       "id": "auto-hub-1-4ktorrentkaynak",
-      "name": "1. 4K Torrent Kaynak",
+      "name": "1. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/1.4kTorrentKaynak.js",
@@ -22,7 +22,7 @@
     },
     {
       "id": "auto-hub-2-4ktorrentkaynak",
-      "name": "2. 4K Torrent Kaynak",
+      "name": "2. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/2.4kTorrentKaynak.js",
@@ -38,7 +38,7 @@
     },
     {
       "id": "auto-hub-3-4ktorrentkaynak",
-      "name": "3. 4K Torrent Kaynak",
+      "name": "3. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/3.4kTorrentKaynak.js",
@@ -54,7 +54,7 @@
     },
     {
       "id": "auto-hub-4-4ktorrentkaynak",
-      "name": "4. 4K Torrent Kaynak",
+      "name": "4. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/4.4kTorrentKaynak.js",
@@ -70,7 +70,7 @@
     },
     {
       "id": "auto-hub-1-4khttpkaynak",
-      "name": "1. 4K HTTP Kaynak",
+      "name": "1. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/1.4kHttpKaynak.js",
@@ -86,7 +86,7 @@
     },
     {
       "id": "auto-hub-2-4khttpkaynak",
-      "name": "2. 4K HTTP Kaynak",
+      "name": "2. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/2.4kHttpKaynak.js",
@@ -102,7 +102,7 @@
     },
     {
       "id": "auto-hub-3-4khttpkaynak",
-      "name": "3. 4K HTTP Kaynak",
+      "name": "3. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/3.4kHttpKaynak.js",
@@ -118,7 +118,7 @@
     },
     {
       "id": "auto-hub-4-4khttpkaynak",
-      "name": "4. 4K HTTP Kaynak",
+      "name": "4. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/4.4kHttpKaynak.js",
@@ -134,7 +134,7 @@
     },
     {
       "id": "auto-hub-1-1080pkaynak",
-      "name": "1. 1080p Kaynak",
+      "name": "1. Kaliteli Kaynak",
       "description": "Sabit slot (quality1080p) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/1.1080pKaynak.js",
@@ -150,7 +150,7 @@
     },
     {
       "id": "auto-hub-2-1080pkaynak",
-      "name": "2. 1080p Kaynak",
+      "name": "2. Kaliteli Kaynak",
       "description": "Sabit slot (quality1080p) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/2.1080pKaynak.js",
