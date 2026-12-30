@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 1. Türkçe Kaynak (1.TurkceKaynak)
+// Sabit Slot Calistirici — 4. 4K Torrent Kaynak (4.4kTorrentKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "1.TurkceKaynak";
-  var DISPLAY_NAME = "1. Türkçe Kaynak";
-  var POOL_ID = "turkish";
+  var SLOT_ID = "4.4kTorrentKaynak";
+  var DISPLAY_NAME = "4. 4K Torrent Kaynak";
+  var POOL_ID = "torrent4k";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"1.TurkceKaynak","poolId":"turkish","displayName":"1. Türkçe Kaynak","active":true,"source":{"id":"bigbull_tr__bigbullpremium","name":"BigBullApp Premium (BigBull TR)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/bigbullpremium.js","addonRoot":null,"providerId":"bigbull_tr__bigbullpremium","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":8,"seriesMaxStreams":6,"trHighQualityMovie":3,"trDubAudioMovie":2,"trHighQualitySeries":3,"trDubAudioSeries":2},"telemetry":{"effectiveMs":5858,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":1,"seriesTotal":2,"geoBlockedTrusted":false}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"4.4kTorrentKaynak","poolId":"torrent4k","displayName":"4. 4K Torrent Kaynak","active":true,"source":{"id":"guirepo_torrents","name":"GuiRepo Torrents","kind":"stremio","url":"https://guirepo-torrents-addon.guirepo.workers.dev/manifest.json","addonRoot":"https://guirepo-torrents-addon.guirepo.workers.dev","providerId":"guirepo_torrents","idPrefixes":["tt"],"supportedTypes":["movie","series"]},"quotas":{"movieMaxStreams":4,"seriesMaxStreams":4},"telemetry":{"effectiveMs":1014,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":null}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);

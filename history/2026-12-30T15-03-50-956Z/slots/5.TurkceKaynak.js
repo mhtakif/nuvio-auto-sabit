@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 4. 4K Torrent Kaynak (4.4kTorrentKaynak)
+// Sabit Slot Calistirici — 5. Türkçe Kaynak (5.TurkceKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "4.4kTorrentKaynak";
-  var DISPLAY_NAME = "4. 4K Torrent Kaynak";
-  var POOL_ID = "torrent4k";
+  var SLOT_ID = "5.TurkceKaynak";
+  var DISPLAY_NAME = "5. Türkçe Kaynak";
+  var POOL_ID = "turkish";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"4.4kTorrentKaynak","poolId":"torrent4k","displayName":"4. 4K Torrent Kaynak","active":true,"source":{"id":"guirepo_torrents","name":"GuiRepo Torrents","kind":"stremio","url":"https://guirepo-torrents-addon.guirepo.workers.dev/manifest.json","addonRoot":"https://guirepo-torrents-addon.guirepo.workers.dev","providerId":"guirepo_torrents","idPrefixes":["tt"],"supportedTypes":["movie","series"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":5},"telemetry":{"effectiveMs":1077,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"5.TurkceKaynak","poolId":"turkish","displayName":"5. Türkçe Kaynak","active":true,"source":{"id":"bigbull_tr__rectv","name":"RecTV (BigBull TR)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/rectv.js","addonRoot":null,"providerId":"bigbull_tr__rectv","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":5,"seriesMaxStreams":5,"trHighQualityMovie":3,"trDubAudioMovie":2,"trHighQualitySeries":3,"trDubAudioSeries":2},"telemetry":{"effectiveMs":5939,"speedSource":"runner_ip","moviePass":0,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":null,"avgBitrateMbps":null,"durationSec":3689.6,"videoCodec":"hls","audioCodec":null,"fake4k":false}}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
