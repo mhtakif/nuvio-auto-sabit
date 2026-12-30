@@ -1,0 +1,66 @@
+# Karantina ve Erişim Raporu
+
+- Son güncelleme: 2026-12-30T11:07:15.751Z
+- Karantinadaki kaynak sayısı: **43**
+- Runner IP 403/CF muafiyeti (karantinaya alınmayan): **10**
+
+## Karantinadaki Kaynaklar
+
+| Kaynak | Ardışık Hata | Son Hata | Karantina Zamanı | Sonraki Deneme |
+|---|---:|---|---|---|
+| `anthology_tr__anthology_plus` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `anthology_tr__filmmodu` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `anthology_tr__hdfilmcehennemi` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `anthology_tr__hdfilmdelisi` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `anthology_tr__hdfilmizle` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `anthology_tr__kultfilmler` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `anthology_tr__liderfilmizle` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `anthology_tr__sinemacx` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `bigbull_tr__filmmodu` | 3 | Filtre/kalite sonrası 0 geçerli akış | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `bigbull_tr__kralfilmizle` | 3 | 0 akış döndü | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `bigbull_tr__liderfilm` | 3 | 0 akış döndü | 2026-12-30T10:58:41.341Z | 2026-12-31T10:58:41.341Z |
+| `freeclaw` | 3 | Zaman aşımı (6000 ms) | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `magnetar` | 3 | Zaman aşımı (6000 ms) | 2026-12-30T11:00:33.802Z | 2026-12-31T11:00:33.802Z |
+| `manitux_tr__dizibal` | 3 | 0 akış döndü | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `manitux_tr__dizibox` | 3 | QuickJS uyumsuz: XMLHttpRequest yerine fetch kullanılmalı | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `manitux_tr__diziyou` | 3 | 0 akış döndü | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `manitux_tr__filmekseni` | 3 | QuickJS uyumsuz: XMLHttpRequest yerine fetch kullanılmalı | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `manitux_tr__filmmakinesi` | 3 | 0 akış döndü | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `manitux_tr__hdfilmcehennemi` | 3 | 0 akış döndü | 2026-12-30T11:07:15.751Z | 2026-12-31T11:07:15.751Z |
+| `nuvio_aio__4khdhub` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `nuvio_aio__cineby` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `nuvio_aio__goated` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `nuvio_aio__hindmoviez` | 3 | QuickJS uyumsuz: XMLHttpRequest yerine fetch kullanılmalı | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `nuvio_aio__nakios` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `nuvio_aio__showbox` | 3 | Desteklenmeyen require: crypto-js | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `nuvio_aio__vidsrc` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `nuvio_aio__vixsrc` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `phuanh_4k__flystream` | 3 | QuickJS uyumsuz: process.* QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `phuanh_direct__flystream` | 3 | QuickJS uyumsuz: process.* QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `sa7ani_cb__4khdhub` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `sa7ani_cb__castle` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `sa7ani_cb__desiflix` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `sa7ani_cb__hdhub4u` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `sa7ani_cb__hdplay4u` | 3 | QuickJS uyumsuz: Buffer.from QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `sa7ani_cb__moviesdrive` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `sa7ani_cb__play4u` | 3 | QuickJS uyumsuz: Buffer.from QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `supreme` | 3 | Zaman aşımı (6000 ms) | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `yoruix_4k__4khdhub` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `yoruix_4k__moviebox` | 3 | Desteklenmeyen require: crypto-js | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `yoruix_4k__netmirror` | 3 | QuickJS uyumsuz: Buffer.from QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `yoruix_4k__showbox` | 3 | Desteklenmeyen require: crypto-js | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `yoruix_providers__4khdhub` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `yoruix_providers__netmirror` | 3 | QuickJS uyumsuz: Buffer.from QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+
+## Runner IP 403 / Cloudflare Muafiyeti (Ev Ağı Korunuyor)
+
+- `yoruix_providers__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `yoruix_providers__moviesmod`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `yoruix_providers__dahmermovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `sa7ani_cb__dahmermovies_tv`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 4)
+- `nuvio_aio__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `nuvio_aio__1shows`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `yoruix_4k__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `yoruix_4k__moviesmod`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `yoruix_4k__dahmermovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
+- `bigbull_tr__dizifilmizle`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 2)
