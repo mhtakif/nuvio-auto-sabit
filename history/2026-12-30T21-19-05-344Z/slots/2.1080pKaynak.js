@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 2. 4K Torrent Kaynak (2.4kTorrentKaynak)
+// Sabit Slot Calistirici — 2. Kaliteli Kaynak (2.1080pKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "2.4kTorrentKaynak";
-  var DISPLAY_NAME = "2. 4K Torrent Kaynak";
-  var POOL_ID = "torrent4k";
+  var SLOT_ID = "2.1080pKaynak";
+  var DISPLAY_NAME = "2. Kaliteli Kaynak";
+  var POOL_ID = "quality1080p";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"2.4kTorrentKaynak","poolId":"torrent4k","displayName":"2. 4K Torrent Kaynak","active":true,"source":{"id":"peerflix","name":"Peerflix","kind":"stremio","url":"https://peerflix.mov/manifest.json","addonRoot":"https://peerflix.mov","providerId":"peerflix","idPrefixes":["tt"],"supportedTypes":["movie","series"]},"quotas":{"movieMaxStreams":1,"seriesMaxStreams":2},"telemetry":{"effectiveMs":605,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"2.1080pKaynak","poolId":"quality1080p","displayName":"2. Kaliteli Kaynak","active":true,"source":{"id":"phuanh_direct__movy","name":"Movy (Phuanh Direct Streams)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/phuanh004/direct-streams-providers/main/providers/movy.js","addonRoot":null,"providerId":"phuanh_direct__movy","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":4,"seriesMaxStreams":3},"telemetry":{"effectiveMs":4149,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"4K","avgBitrateMbps":8.96,"durationSec":10142.6,"videoCodec":"h264","audioCodec":"aac","fake4k":false}}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
