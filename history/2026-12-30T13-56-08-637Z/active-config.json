@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T11:25:44.480Z",
+  "publicDistRepo": "mhtakif/nuvio-auto-sabit",
+  "quotas": {
+    "strictTotal": 50,
+    "movie": {
+      "torrent4k": 20,
+      "http4k": 8,
+      "quality1080p": 2,
+      "trHighQuality": 10,
+      "trDubAudio": 10
+    },
+    "series": {
+      "torrent4k": 20,
+      "http4k": 8,
+      "quality1080p": 2,
+      "trHighQuality": 10,
+      "trDubAudio": 10
+    }
+  },
+  "scoring": {
+    "dolbyVision": 100,
+    "hdr": 60,
+    "res4k": 50,
+    "remux": 40,
+    "res1080p": 20,
+    "gbMultiplier": 2,
+    "unknownSize4kVirtualGb": 15,
+    "minSeeders": 3,
+    "lowSeederThreshold": 10,
+    "lowSeederPenalty": -65,
+    "seederWeight": 35,
+    "zeroSeederPenalty": -500
+  },
+  "resolutions": {
+    "allow4k": true,
+    "allow1080p": true,
+    "allow720p": false,
+    "autoFallback720p": true
+  },
+  "emptySlots": {
+    "movie": {
+      "http4k": 3,
+      "turkish": 8
+    },
+    "series": {
+      "torrent4k": 1,
+      "http4k": 6,
+      "turkish": 4
+    },
+    "totalMovieEmpty": 11,
+    "totalSeriesEmpty": 11
+  },
+  "pools": {
+    "torrent4k": {
+      "poolId": "torrent4k",
+      "activeCount": 4,
+      "slotCount": 4,
+      "movieTarget": 20,
+      "seriesTarget": 20,
+      "coveredMovie": 20,
+      "coveredSeries": 19,
+      "activeIds": [
+        "pipe",
+        "peerflix",
+        "omnistream",
+        "guirepo_torrents"
+      ],
+      "standbyIds": [],
+      "quarantinedIds": [
+        "freeclaw",
+        "magnetar",
+        "supreme"
+      ],
+      "deadIds": []
+    },
+    "http4k": {
+      "poolId": "http4k",
+      "activeCount": 4,
+      "slotCount": 4,
+      "movieTarget": 8,
+      "seriesTarget": 8,
+      "coveredMovie": 5,
+      "coveredSeries": 2,
+      "activeIds": [
+        "mhta_4k__mhta_4k_111477",
+        "mhta_4k__mhta_ai_candlestream",
+        "mhta_4k__mhta_ai_thugtv_film4k",
+        "mhta_4k__mhta_ai_cuebox"
+      ],
+      "standbyIds": [
+        "mhta_4k__mhta_ai_vumeto",
+        "mhta_4k__mhta_4k_bikiniflix",
+        "mhta_4k__mhta_ai_pencarimovie",
+        "mhta_4k__mhta_4k_sweetfox",
+        "phuanh_4k__movy",
+        "sa7ani_cb__dahmermovies",
+        "sa7ani_cb__dahmermovies_tv",
+        "sa7ani_cb__vegamovies",
+        "phuanh_4k__7movies"
+      ],
+      "quarantinedIds": [
+        "mhta_4k__mhta_ai_kingcine",
+        "sa7ani_cb__4khdhub",
+        "sa7ani_cb__hdhub4u",
+        "sa7ani_cb__moviesdrive",
+        "sa7ani_cb__play4u",
+        "sa7ani_cb__hdplay4u",
+        "sa7ani_cb__castle",
+        "sa7ani_cb__desiflix",
+        "phuanh_4k__flystream",
+        "nuvio_aio__4khdhub",
+        "nuvio_aio__showbox",
+        "nuvio_aio__vixsrc",
+        "nuvio_aio__vidsrc",
+        "nuvio_aio__cineby",
+        "nuvio_aio__goated",
+        "nuvio_aio__hindmoviez",
+        "nuvio_aio__nakios",
+        "yoruix_4k__showbox",
+        "yoruix_4k__4khdhub",
+        "yoruix_4k__netmirror",
+        "yoruix_4k__moviebox"
+      ],
+      "deadIds": [
+        "nuvio_aio__uhdmovies",
+        "nuvio_aio__1shows",
+        "yoruix_4k__uhdmovies",
+        "yoruix_4k__streamflix",
+        "yoruix_4k__moviesmod",
+        "yoruix_4k__dahmermovies"
+      ]
+    },
+    "quality1080p": {
+      "poolId": "quality1080p",
+      "activeCount": 1,
+      "slotCount": 2,
+      "movieTarget": 2,
+      "seriesTarget": 2,
+      "coveredMovie": 2,
+      "coveredSeries": 2,
+      "activeIds": [
+        "phuanh_direct__movy"
+      ],
+      "standbyIds": [
+        "phuanh_direct__7movies"
+      ],
+      "quarantinedIds": [
+        "phuanh_direct__flystream",
+        "yoruix_providers__4khdhub",
+        "yoruix_providers__netmirror"
+      ],
+      "deadIds": [
+        "yoruix_providers__uhdmovies",
+        "yoruix_providers__moviesmod",
+        "yoruix_providers__dahmermovies",
+        "yoruix_providers__streamflix"
+      ]
+    },
+    "turkish": {
+      "poolId": "turkish",
+      "activeCount": 5,
+      "slotCount": 5,
+      "movieTarget": 20,
+      "seriesTarget": 20,
+      "coveredMovie": 12,
+      "coveredSeries": 16,
+      "activeIds": [
+        "bigbull_tr__bigbullpremium",
+        "bigbull_tr__hdfilmdelisi",
+        "bigbull_tr__dizirella",
+        "bigbull_tr__dizilab",
+        "bigbull_tr__kultfilmler"
+      ],
+      "standbyIds": [],
+      "quarantinedIds": [
+        "bigbull_tr__filmmodu",
+        "bigbull_tr__liderfilm",
+        "bigbull_tr__filmizlesene4k",
+        "bigbull_tr__kralfilmizle",
+        "manitux_tr__hdfilmcehennemi",
+        "manitux_tr__filmmakinesi",
+        "manitux_tr__filmekseni",
+        "manitux_tr__dizibal",
+        "manitux_tr__dizibox",
+        "manitux_tr__diziyou",
+        "anthology_tr__filmmodu",
+        "anthology_tr__hdfilmcehennemi",
+        "anthology_tr__sinemacx",
+        "anthology_tr__hdfilmizle",
+        "anthology_tr__anthology_plus",
+        "anthology_tr__hdfilmdelisi",
+        "anthology_tr__kultfilmler",
+        "anthology_tr__liderfilmizle"
+      ],
+      "deadIds": [
+        "bigbull_tr__hdfilmcehennemi"
+      ]
+    }
+  },
+  "slots": {
+    "1.4kTorrentKaynak": {
+      "slotId": "1.4kTorrentKaynak",
+      "poolId": "torrent4k",
+      "displayName": "1. 4K Torrent Kaynak",
+      "active": true,
+      "source": {
+        "id": "pipe",
+        "name": "Pipe",
+        "kind": "stremio",
+        "url": "https://pipe.boringways.workers.dev/manifest.json",
+        "addonRoot": "https://pipe.boringways.workers.dev",
+        "providerId": "pipe",
+        "idPrefixes": [
+          "tt",
+          "kitsu"
+        ],
+        "supportedTypes": [
+          "movie",
+          "series",
+          "anime"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 10,
+        "seriesMaxStreams": 9
+      },
+      "telemetry": {
+        "effectiveMs": 2048,
+        "speedSource": "runner_ip",
+        "moviePass": 1,
+        "movieTotal": 2,
+        "seriesPass": 2,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "2.4kTorrentKaynak": {
+      "slotId": "2.4kTorrentKaynak",
+      "poolId": "torrent4k",
+      "displayName": "2. 4K Torrent Kaynak",
+      "active": true,
+      "source": {
+        "id": "peerflix",
+        "name": "Peerflix",
+        "kind": "stremio",
+        "url": "https://peerflix.mov/manifest.json",
+        "addonRoot": "https://peerflix.mov",
+        "providerId": "peerflix",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "series"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 119,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 2,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "3.4kTorrentKaynak": {
+      "slotId": "3.4kTorrentKaynak",
+      "poolId": "torrent4k",
+      "displayName": "3. 4K Torrent Kaynak",
+      "active": true,
+      "source": {
+        "id": "omnistream",
+        "name": "OmniStream",
+        "kind": "stremio",
+        "url": "https://omnistream.rolbol.workers.dev/manifest.json",
+        "addonRoot": "https://omnistream.rolbol.workers.dev",
+        "providerId": "omnistream",
+        "idPrefixes": [
+          "tt",
+          "kitsu"
+        ],
+        "supportedTypes": [
+          "movie",
+          "series",
+          "anime"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 7,
+        "seriesMaxStreams": 4
+      },
+      "telemetry": {
+        "effectiveMs": 946,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 2,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "4.4kTorrentKaynak": {
+      "slotId": "4.4kTorrentKaynak",
+      "poolId": "torrent4k",
+      "displayName": "4. 4K Torrent Kaynak",
+      "active": true,
+      "source": {
+        "id": "guirepo_torrents",
+        "name": "GuiRepo Torrents",
+        "kind": "stremio",
+        "url": "https://guirepo-torrents-addon.guirepo.workers.dev/manifest.json",
+        "addonRoot": "https://guirepo-torrents-addon.guirepo.workers.dev",
+        "providerId": "guirepo_torrents",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "series"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 1,
+        "seriesMaxStreams": 5
+      },
+      "telemetry": {
+        "effectiveMs": 3985,
+        "speedSource": "runner_ip",
+        "moviePass": 0,
+        "movieTotal": 2,
+        "seriesPass": 2,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "1.4kHttpKaynak": {
+      "slotId": "1.4kHttpKaynak",
+      "poolId": "http4k",
+      "displayName": "1. 4K HTTP Kaynak",
+      "active": true,
+      "source": {
+        "id": "mhta_4k__mhta_4k_111477",
+        "name": "MHTA · 111477 (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/mhta_4k_111477.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_4k_111477",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1351,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 2,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "2.4kHttpKaynak": {
+      "slotId": "2.4kHttpKaynak",
+      "poolId": "http4k",
+      "displayName": "2. 4K HTTP Kaynak",
+      "active": true,
+      "source": {
+        "id": "mhta_4k__mhta_ai_candlestream",
+        "name": "MHTA · CandleStream 4K (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_candlestream.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_ai_candlestream",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1247,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 1,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "3.4kHttpKaynak": {
+      "slotId": "3.4kHttpKaynak",
+      "poolId": "http4k",
+      "displayName": "3. 4K HTTP Kaynak",
+      "active": true,
+      "source": {
+        "id": "mhta_4k__mhta_ai_thugtv_film4k",
+        "name": "MHTA · ThugTV Film 4K (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_thugtv_film4k.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_ai_thugtv_film4k",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1364,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 1,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "4.4kHttpKaynak": {
+      "slotId": "4.4kHttpKaynak",
+      "poolId": "http4k",
+      "displayName": "4. 4K HTTP Kaynak",
+      "active": true,
+      "source": {
+        "id": "mhta_4k__mhta_ai_cuebox",
+        "name": "MHTA · Cuebox (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_cuebox.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_ai_cuebox",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1091,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 0,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "1.1080pKaynak": {
+      "slotId": "1.1080pKaynak",
+      "poolId": "quality1080p",
+      "displayName": "1. 1080p Kaynak",
+      "active": true,
+      "source": {
+        "id": "phuanh_direct__movy",
+        "name": "Movy (Phuanh Direct Streams)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/phuanh004/direct-streams-providers/main/providers/movy.js",
+        "addonRoot": null,
+        "providerId": "phuanh_direct__movy",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1503,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 2,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "2.1080pKaynak": {
+      "slotId": "2.1080pKaynak",
+      "poolId": "quality1080p",
+      "displayName": "2. 1080p Kaynak",
+      "active": false,
+      "source": null,
+      "quotas": {
+        "movieMaxStreams": 0,
+        "seriesMaxStreams": 0
+      },
+      "reason": "hedef_dolu_pasif_yedek"
+    },
+    "1.TurkceKaynak": {
+      "slotId": "1.TurkceKaynak",
+      "poolId": "turkish",
+      "displayName": "1. Türkçe Kaynak",
+      "active": true,
+      "source": {
+        "id": "bigbull_tr__bigbullpremium",
+        "name": "BigBullApp Premium (BigBull TR)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/bigbullpremium.js",
+        "addonRoot": null,
+        "providerId": "bigbull_tr__bigbullpremium",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 5,
+        "seriesMaxStreams": 5,
+        "trHighQualityMovie": 3,
+        "trDubAudioMovie": 2,
+        "trHighQualitySeries": 3,
+        "trDubAudioSeries": 2
+      },
+      "telemetry": {
+        "effectiveMs": 7432,
+        "speedSource": "runner_ip",
+        "moviePass": 1,
+        "movieTotal": 2,
+        "seriesPass": 1,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false
+      }
+    },
+    "2.TurkceKaynak": {
+      "slotId": "2.TurkceKaynak",
+      "poolId": "turkish",
+      "displayName": "2. Türkçe Kaynak",
+      "active": true,
+      "source": {
+        "id": "bigbull_tr__hdfilmdelisi",
+        "name": "HDFilmDelisi (BigBull TR)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdfilmdelisi.js",
+        "addonRoot": null,
+        "providerId": "bigbull_tr__hdfilmdelisi",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 7,
+        "seriesMaxStreams": 6,
+        "trHighQualityMovie": 3,
+        "trDubAudioMovie": 2,
+        "trHighQualitySeries": 3,
+        "trDubAudioSeries": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1756,
+        "speedSource": "runner_ip",
+        "moviePass": 0,
+        "movieTotal": 2,
+        "seriesPass": 0,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": true
+      }
+    },
+    "3.TurkceKaynak": {
+      "slotId": "3.TurkceKaynak",
+      "poolId": "turkish",
+      "displayName": "3. Türkçe Kaynak",
+      "active": true,
+      "source": {
+        "id": "bigbull_tr__dizirella",
+        "name": "Dizirella (BigBull TR)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizirella.js",
+        "addonRoot": null,
+        "providerId": "bigbull_tr__dizirella",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 5,
+        "seriesMaxStreams": 5,
+        "trHighQualityMovie": 3,
+        "trDubAudioMovie": 2,
+        "trHighQualitySeries": 3,
+        "trDubAudioSeries": 2
+      },
+      "telemetry": {
+        "effectiveMs": 349,
+        "speedSource": "runner_ip",
+        "moviePass": 0,
+        "movieTotal": 2,
+        "seriesPass": 0,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": true
+      }
+    },
+    "4.TurkceKaynak": {
+      "slotId": "4.TurkceKaynak",
+      "poolId": "turkish",
+      "displayName": "4. Türkçe Kaynak",
+      "active": true,
+      "source": {
+        "id": "bigbull_tr__dizilab",
+        "name": "Dizilab (BigBull TR)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizilab.js",
+        "addonRoot": null,
+        "providerId": "bigbull_tr__dizilab",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 5,
+        "seriesMaxStreams": 5,
+        "trHighQualityMovie": 3,
+        "trDubAudioMovie": 2,
+        "trHighQualitySeries": 3,
+        "trDubAudioSeries": 2
+      },
+      "telemetry": {
+        "effectiveMs": 367,
+        "speedSource": "runner_ip",
+        "moviePass": 0,
+        "movieTotal": 2,
+        "seriesPass": 0,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": true
+      }
+    },
+    "5.TurkceKaynak": {
+      "slotId": "5.TurkceKaynak",
+      "poolId": "turkish",
+      "displayName": "5. Türkçe Kaynak",
+      "active": true,
+      "source": {
+        "id": "bigbull_tr__kultfilmler",
+        "name": "Kultfilmler (BigBull TR)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kultfilmler.js",
+        "addonRoot": null,
+        "providerId": "bigbull_tr__kultfilmler",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 6,
+        "seriesMaxStreams": 5,
+        "trHighQualityMovie": 3,
+        "trDubAudioMovie": 2,
+        "trHighQualitySeries": 3,
+        "trDubAudioSeries": 2
+      },
+      "telemetry": {
+        "effectiveMs": 783,
+        "speedSource": "runner_ip",
+        "moviePass": 0,
+        "movieTotal": 2,
+        "seriesPass": 0,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": true
+      }
+    }
+  }
+}
