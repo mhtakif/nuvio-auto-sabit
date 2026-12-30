@@ -1,7 +1,7 @@
 {
   "name": "Nuvio Auto Sabit",
   "version": "1.0.0",
-  "description": "11 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2026-12-30T10:41:07.237Z)",
+  "description": "13 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2026-12-30T11:00:33.802Z)",
   "author": "mhtakif",
   "scrapers": [
     {
@@ -168,6 +168,36 @@
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/3.TurkceKaynak.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "auto-hub-4-turkcekaynak",
+      "name": "4. Türkçe Kaynak",
+      "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
+      "version": "1.0.0",
+      "filename": "slots/4.TurkceKaynak.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "auto-hub-5-turkcekaynak",
+      "name": "5. Türkçe Kaynak",
+      "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
+      "version": "1.0.0",
+      "filename": "slots/5.TurkceKaynak.js",
       "supportedTypes": [
         "movie",
         "tv"

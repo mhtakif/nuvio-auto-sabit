@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T10:41:07.237Z",
+  "fileCount": 16,
+  "files": {
+    "active-config.json": {
+      "sha256": "79d6ded769126eecc9ef692a496a5338f262ad2ab487b3079d14a13f9e590075",
+      "bytes": 14186
+    },
+    "fallback-config.json": {
+      "sha256": "79d6ded769126eecc9ef692a496a5338f262ad2ab487b3079d14a13f9e590075",
+      "bytes": 14186
+    },
+    "manifest.json": {
+      "sha256": "67e5f6b4831d39f74fc630380c16de9186a1327573b943dd2361c1c84dddcd74",
+      "bytes": 4849
+    },
+    "quarantine-report.md": {
+      "sha256": "0b026e41486f2d5aa80f5e69ce54d2ebff1858d59411753a61c5bf181700c2b1",
+      "bytes": 6444
+    },
+    "runtime-bundle.json": {
+      "sha256": "560a919790583e037a81eae381ba6ec2de49d0a5845ac92cb82c240b115364e0",
+      "bytes": 318400
+    },
+    "slots/1.1080pKaynak.js": {
+      "sha256": "5c875a3c14536853729f684233cf317366a0cefabea3b2d05f58fd60d8d38b1a",
+      "bytes": 15719
+    },
+    "slots/1.4kHttpKaynak.js": {
+      "sha256": "d3baa0e01d3b3603f6b6ea904098568ae3417e594b20dc5881c955898c0fdd38",
+      "bytes": 15717
+    },
+    "slots/1.4kTorrentKaynak.js": {
+      "sha256": "e936564c19e323dfe7169a3ca5712fb8765e0ed2898647e42bbffa976ede86fe",
+      "bytes": 15661
+    },
+    "slots/1.TurkceKaynak.js": {
+      "sha256": "d2930df0fa7592a2ec539ab890956997d51e3c431071fd6640227f96d9b06c37",
+      "bytes": 15799
+    },
+    "slots/2.1080pKaynak.js": {
+      "sha256": "9b59e1a7693d6920023f8b1a9f824651f15238ca5baec01a0409705c5673841c",
+      "bytes": 15731
+    },
+    "slots/2.4kHttpKaynak.js": {
+      "sha256": "cb2a96882ff098b077f0a6a5469f652da0fc3b6275fef6083fa87a64d5701f31",
+      "bytes": 15726
+    },
+    "slots/2.4kTorrentKaynak.js": {
+      "sha256": "d3a4f9090dcd81e93b0bf0964bba90e7dec41093acd4c3b6f1cea8a37b27f147",
+      "bytes": 15719
+    },
+    "slots/2.TurkceKaynak.js": {
+      "sha256": "963895e20f3a5d4449f2490410efdd6b4c72da0f247e32e9d570c9eb9b25a183",
+      "bytes": 15820
+    },
+    "slots/3.4kTorrentKaynak.js": {
+      "sha256": "b8315eece6ea60c90075cc7c47728e215beb816884c50409a841aaa751c2f15c",
+      "bytes": 15697
+    },
+    "slots/3.TurkceKaynak.js": {
+      "sha256": "acb664ae4a4103e0ce5178d74a1581b56411993006f2590228229e51051487ef",
+      "bytes": 15327
+    },
+    "slots/4.4kTorrentKaynak.js": {
+      "sha256": "29ea9b188b517f8764500a0ab8df8ab3352d38e63f21f0899bf5c99ad3c74bb0",
+      "bytes": 15746
+    }
+  }
+}

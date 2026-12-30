@@ -10,7 +10,7 @@
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"seederWeight":25,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"1.4kHttpKaynak","poolId":"http4k","displayName":"1. 4K HTTP Kaynak","active":true,"source":{"id":"sa7ani_cb__dahmermovies","name":"Dahmermovies (SA7ANI CB Providers)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/SA7ANI/cb-providers/main/providers/dahmermovies.js","addonRoot":null,"providerId":"sa7ani_cb__dahmermovies","idPrefixes":["tt"],"supportedTypes":["movie"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":3},"telemetry":{"effectiveMs":380,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":false}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"seederWeight":25,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"1.4kHttpKaynak","poolId":"http4k","displayName":"1. 4K HTTP Kaynak","active":true,"source":{"id":"phuanh_4k__movy","name":"Movy (Phuanh 4K Direct)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/phuanh004/direct-streams-providers/main/providers/movy.js","addonRoot":null,"providerId":"phuanh_4k__movy","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":3},"telemetry":{"effectiveMs":853,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":false}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
@@ -58,9 +58,39 @@
     return /\.html?$/.test(p) || /\.php$/.test(p);
   }
 
+  var DEFAULT_TRACKERS = [
+    "udp://tracker.opentrackr.org:1337/announce",
+    "udp://open.stealth.si:80/announce",
+    "udp://tracker.torrent.eu.org:451/announce",
+    "udp://exodus.desync.com:6969/announce"
+  ];
+
   function extractBtih(u) {
     var m = String(u || "").match(/btih:([a-fA-F0-9]{32,40}|[a-zA-Z2-7]{32})/);
     return m ? m[1].toLowerCase() : "";
+  }
+
+  function buildMagnetUrl(hash, displayName, sources) {
+    var h = String(hash || "").trim().toLowerCase();
+    if (!h) return "";
+    var mag = "magnet:?xt=urn:btih:" + h;
+    var dn = String(displayName || "").replace(/[\uD800-\uDFFF]/g, "").replace(/\s+/g, " ").trim().slice(0, 120);
+    if (dn) { try { mag += "&dn=" + encodeURIComponent(dn); } catch (e) {} }
+    var trs = [];
+    function addTr(raw) {
+      var v = String(raw || "").trim();
+      if (!v || /^dht:/i.test(v)) return;
+      if (/^tracker:/i.test(v)) v = v.slice(8).trim();
+      if (/^(?:udp|https?|wss?):\/\//i.test(v) && trs.indexOf(v) === -1) trs.push(v);
+    }
+    if (Array.isArray(sources)) {
+      for (var i = 0; i < sources.length && trs.length < 10; i++) addTr(sources[i]);
+    }
+    if (trs.length < 3) {
+      for (var j = 0; j < DEFAULT_TRACKERS.length && trs.length < 6; j++) addTr(DEFAULT_TRACKERS[j]);
+    }
+    for (var k = 0; k < trs.length; k++) mag += "&tr=" + encodeURIComponent(trs[k]);
+    return mag;
   }
 
   function matchEpisode(item, season, episode) {
@@ -190,11 +220,22 @@
       );
 
       var out = Object.assign({}, it);
-      if (hasTor && hash) out.infoHash = hash;
+      var cleanTitle = String(it.title || it.description || it.name || srcName).trim() || srcName;
+      out.title = cleanTitle;
+      out.quality = res !== "OTHER" ? res : (it.quality || (hasTor ? "4K" : "HD"));
+      if (gb > 0) out.size = gb.toFixed(1) + " GB";
+      if (hasTor && hash) {
+        out.infoHash = hash;
+        out.type = "torrent";
+        if (seeds !== null) out.seeders = seeds;
+        if (!hasHttp && !/^magnet:\?/i.test(url)) {
+          out.url = buildMagnetUrl(hash, cleanTitle, trackers);
+        }
+      }
       if (trackers.length > 0) out.sources = trackers;
       if (hasHttp && /\.(?:mkv|mp4|webm|mov|avi)(?:\?|$)/i.test(url)) out.isDirectMp4 = true;
 
-      map[dkey] = { out: out, res: res, gb: gb, seeds: seeds, tags: tags, score: score, txt: txt.toLowerCase(), url: url };
+      map[dkey] = { out: out, res: res, gb: gb, seeds: seeds, tags: tags, score: score, txt: txt.toLowerCase(), url: out.url || url };
       keys.push(dkey);
     }
 
@@ -211,15 +252,17 @@
       var hqMax = isSeries ? Number(quotas.trHighQualitySeries || 0) : Number(quotas.trHighQualityMovie || 0);
       var dubMax = isSeries ? Number(quotas.trDubAudioSeries || 0) : Number(quotas.trDubAudioMovie || 0);
       function trResRank(r) { return r === "4K" ? 400 : (r === "1440p" ? 300 : (r === "1080p" ? 200 : (r === "720p" ? 100 : 50))); }
+      function isTrOrigOnly(e) {
+        return /(?:ses\s*:\s*(?:orijinal|original|ingilizce)|orijinal\s+ses|sadece\s+altyaz|altyaz[ıi]l[ıi])/i.test(e.txt)
+          && !/(?:dublaj|tr\s*dub|türkçe\s*dub|turkce\s*dub|dual|ses\s*:\s*(?:tr|türkçe|turkce|🇹🇷))/i.test(e.txt);
+      }
       var hq = all.slice().sort(function(a, b) {
         var dr = trResRank(b.res) - trResRank(a.res);
         return dr !== 0 ? dr : sortDesc(a, b);
       });
       var dub = all.filter(function(e) {
-        var origOnly = /(?:ses\s*:\s*(?:orijinal|original|ingilizce)|orijinal\s+ses|sadece\s+altyaz|altyaz[ıi]l[ıi])/i.test(e.txt)
-          && !/(?:dublaj|tr\s*dub|türkçe\s*dub|turkce\s*dub|dual|ses\s*:\s*(?:tr|türkçe|turkce|🇹🇷))/i.test(e.txt);
         var hasDub = /(?:dublaj|tr\s*dub|türkçe\s*dub|turkce\s*dub|dual|ses\s*:\s*(?:tr|türkçe|turkce|🇹🇷))/i.test(e.txt);
-        return hasDub && !origOnly;
+        return hasDub && !isTrOrigOnly(e);
       }).sort(function(a, b) {
         var aHls = /m3u8|hls/i.test(a.url) ? 80 : 0;
         var bHls = /m3u8|hls/i.test(b.url) ? 80 : 0;
@@ -230,9 +273,22 @@
         hq[h].role = "TR-HQ"; chosen.push(hq[h]); used.push(hq[h]);
       }
       var dc = 0;
-      for (var d = 0; d < dub.length && dc < dubMax; d++) {
+      for (var d = 0; d < dub.length && dc < dubMax && chosen.length < limit; d++) {
         if (used.indexOf(dub[d]) !== -1) continue;
         dub[d].role = "TR-DUB"; chosen.push(dub[d]); used.push(dub[d]); dc++;
+      }
+      // Top-up so working Turkish sites always fill up to limit (en az 5'er tane!)
+      if (chosen.length < limit) {
+        for (var f1 = 0; f1 < hq.length && chosen.length < limit; f1++) {
+          if (used.indexOf(hq[f1]) !== -1 || isTrOrigOnly(hq[f1])) continue;
+          hq[f1].role = "TR"; chosen.push(hq[f1]); used.push(hq[f1]);
+        }
+      }
+      if (chosen.length < limit) {
+        for (var f2 = 0; f2 < hq.length && chosen.length < limit; f2++) {
+          if (used.indexOf(hq[f2]) !== -1) continue;
+          hq[f2].role = "TR"; chosen.push(hq[f2]); used.push(hq[f2]);
+        }
       }
       if (chosen.length === 0 && resCfg.autoFallback720p && all.length > 0) {
         fallbackUsed = true;
@@ -289,7 +345,8 @@
       try {
         var mod = { exports: {} };
         var hostReq = typeof require === "function" ? require : function(id) { throw new Error("require yok: " + id); };
-        var fn = new Function("module", "exports", "require", code);
+        var wrapped = String(code) + "\n;if (typeof getStreams === \"function\" && (!module.exports || !module.exports.getStreams)) { module.exports = { getStreams: getStreams }; }\n";
+        var fn = new Function("module", "exports", "require", wrapped);
         fn(mod, mod.exports, hostReq);
         var runner = (mod.exports && typeof mod.exports.getStreams === "function")
           ? mod.exports.getStreams
