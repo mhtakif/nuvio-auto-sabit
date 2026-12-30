@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T13:57:22.957Z",
+  "generatedAt": "2026-12-30T14:18:14.349Z",
   "publicDistRepo": "mhtakif/nuvio-auto-sabit",
   "quotas": {
     "strictTotal": 50,
@@ -45,12 +45,11 @@
       "turkish": 10
     },
     "series": {
-      "torrent4k": 1,
       "http4k": 6,
       "turkish": 9
     },
     "totalMovieEmpty": 13,
-    "totalSeriesEmpty": 16
+    "totalSeriesEmpty": 15
   },
   "pools": {
     "torrent4k": {
@@ -60,7 +59,7 @@
       "movieTarget": 18,
       "seriesTarget": 18,
       "coveredMovie": 18,
-      "coveredSeries": 17,
+      "coveredSeries": 18,
       "activeIds": [
         "pipe",
         "peerflix",
@@ -86,19 +85,17 @@
       "activeIds": [
         "mhta_4k__mhta_4k_111477",
         "mhta_4k__mhta_ai_candlestream",
-        "mhta_4k__mhta_ai_thugtv_film4k",
-        "mhta_4k__mhta_ai_cuebox"
+        "mhta_4k__mhta_ai_cuebox",
+        "mhta_4k__mhta_ai_thugtv_film4k"
       ],
       "standbyIds": [
-        "mhta_4k__mhta_ai_vumeto",
         "mhta_4k__mhta_4k_bikiniflix",
+        "mhta_4k__mhta_ai_vumeto",
         "mhta_4k__mhta_ai_pencarimovie",
         "mhta_4k__mhta_4k_sweetfox",
         "phuanh_4k__movy",
         "sa7ani_cb__dahmermovies",
-        "sa7ani_cb__dahmermovies_tv",
-        "sa7ani_cb__vegamovies",
-        "phuanh_4k__7movies"
+        "sa7ani_cb__dahmermovies_tv"
       ],
       "quarantinedIds": [
         "mhta_4k__mhta_ai_kingcine",
@@ -124,6 +121,8 @@
         "yoruix_4k__moviebox"
       ],
       "deadIds": [
+        "sa7ani_cb__vegamovies",
+        "phuanh_4k__7movies",
         "nuvio_aio__uhdmovies",
         "nuvio_aio__1shows",
         "yoruix_4k__uhdmovies",
@@ -144,15 +143,14 @@
         "bigbull_premium",
         "phuanh_direct__movy"
       ],
-      "standbyIds": [
-        "phuanh_direct__7movies"
-      ],
+      "standbyIds": [],
       "quarantinedIds": [
         "phuanh_direct__flystream",
         "yoruix_providers__4khdhub",
         "yoruix_providers__netmirror"
       ],
       "deadIds": [
+        "phuanh_direct__7movies",
         "yoruix_providers__uhdmovies",
         "yoruix_providers__moviesmod",
         "yoruix_providers__dahmermovies",
@@ -175,12 +173,14 @@
         "bigbull_tr__rectv"
       ],
       "standbyIds": [
-        "bigbull_tr__hdfilmdelisi",
         "bigbull_tr__dizilab",
         "bigbull_tr__dizirella",
+        "bigbull_tr__hdfilmdelisi",
         "bigbull_tr__kultfilmler"
       ],
       "quarantinedIds": [
+        "bigbull_tr__filmania",
+        "bigbull_tr__yenikaynak",
         "bigbull_tr__liderfilm",
         "bigbull_tr__filmizlesene4k",
         "bigbull_tr__kralfilmizle",
@@ -190,6 +190,7 @@
         "manitux_tr__dizibal",
         "manitux_tr__dizibox",
         "manitux_tr__diziyou",
+        "anthology_tr__setfilmizle",
         "anthology_tr__filmmodu",
         "anthology_tr__hdfilmcehennemi",
         "anthology_tr__sinemacx",
@@ -198,11 +199,7 @@
         "anthology_tr__hdfilmdelisi",
         "anthology_tr__kultfilmler"
       ],
-      "deadIds": [
-        "bigbull_tr__filmania",
-        "bigbull_tr__yenikaynak",
-        "anthology_tr__setfilmizle"
-      ]
+      "deadIds": []
     }
   },
   "slots": {
@@ -229,17 +226,18 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 11,
-        "seriesMaxStreams": 9
+        "movieMaxStreams": 9,
+        "seriesMaxStreams": 8
       },
       "telemetry": {
-        "effectiveMs": 734,
+        "effectiveMs": 4516,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": null
       }
     },
     "2.4kTorrentKaynak": {
@@ -267,13 +265,14 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 174,
+        "effectiveMs": 134,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": null
       }
     },
     "3.4kTorrentKaynak": {
@@ -300,16 +299,17 @@
       },
       "quotas": {
         "movieMaxStreams": 5,
-        "seriesMaxStreams": 4
+        "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 1129,
+        "effectiveMs": 173,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": null
       }
     },
     "4.4kTorrentKaynak": {
@@ -333,17 +333,18 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 1,
-        "seriesMaxStreams": 3
+        "movieMaxStreams": 3,
+        "seriesMaxStreams": 5
       },
       "telemetry": {
-        "effectiveMs": 4979,
+        "effectiveMs": 1227,
         "speedSource": "runner_ip",
-        "moviePass": 0,
+        "moviePass": 2,
         "movieTotal": 2,
-        "seriesPass": 1,
+        "seriesPass": 2,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": null
       }
     },
     "1.4kHttpKaynak": {
@@ -371,13 +372,23 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1317,
+        "effectiveMs": 1926,
         "speedSource": "runner_ip",
-        "moviePass": 1,
+        "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "GEO_OR_CF_BLOCKED",
+          "verified": false,
+          "realResolution": null,
+          "avgBitrateMbps": null,
+          "durationSec": null,
+          "videoCodec": null,
+          "audioCodec": null,
+          "fake4k": false
+        }
       }
     },
     "2.4kHttpKaynak": {
@@ -405,52 +416,29 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1574,
+        "effectiveMs": 1539,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 1,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": null,
+          "avgBitrateMbps": null,
+          "durationSec": 10142.6,
+          "videoCodec": "hls",
+          "audioCodec": null,
+          "fake4k": false
+        }
       }
     },
     "3.4kHttpKaynak": {
       "slotId": "3.4kHttpKaynak",
       "poolId": "http4k",
       "displayName": "3. 4K HTTP Kaynak",
-      "active": true,
-      "source": {
-        "id": "mhta_4k__mhta_ai_thugtv_film4k",
-        "name": "MHTA · ThugTV Film 4K (MHTA 4K)",
-        "kind": "nuvio_js",
-        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_thugtv_film4k.js",
-        "addonRoot": null,
-        "providerId": "mhta_4k__mhta_ai_thugtv_film4k",
-        "idPrefixes": [
-          "tt"
-        ],
-        "supportedTypes": [
-          "movie"
-        ]
-      },
-      "quotas": {
-        "movieMaxStreams": 2,
-        "seriesMaxStreams": 2
-      },
-      "telemetry": {
-        "effectiveMs": 1719,
-        "speedSource": "runner_ip",
-        "moviePass": 2,
-        "movieTotal": 2,
-        "seriesPass": 1,
-        "seriesTotal": 2,
-        "geoBlockedTrusted": false
-      }
-    },
-    "4.4kHttpKaynak": {
-      "slotId": "4.4kHttpKaynak",
-      "poolId": "http4k",
-      "displayName": "4. 4K HTTP Kaynak",
       "active": true,
       "source": {
         "id": "mhta_4k__mhta_ai_cuebox",
@@ -472,13 +460,66 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1674,
+        "effectiveMs": 1687,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 0,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": "4K",
+          "avgBitrateMbps": 5.43,
+          "durationSec": 10145,
+          "videoCodec": "h264",
+          "audioCodec": "aac",
+          "fake4k": false
+        }
+      }
+    },
+    "4.4kHttpKaynak": {
+      "slotId": "4.4kHttpKaynak",
+      "poolId": "http4k",
+      "displayName": "4. 4K HTTP Kaynak",
+      "active": true,
+      "source": {
+        "id": "mhta_4k__mhta_ai_thugtv_film4k",
+        "name": "MHTA · ThugTV Film 4K (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_thugtv_film4k.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_ai_thugtv_film4k",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1747,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 1,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": null,
+          "avgBitrateMbps": null,
+          "durationSec": 7200,
+          "videoCodec": "hls",
+          "audioCodec": null,
+          "fake4k": false
+        }
       }
     },
     "1.1080pKaynak": {
@@ -506,13 +547,23 @@
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 6003,
+        "effectiveMs": 5220,
         "speedSource": "runner_ip",
-        "moviePass": 0,
+        "moviePass": 1,
         "movieTotal": 2,
-        "seriesPass": 0,
+        "seriesPass": 1,
         "seriesTotal": 2,
-        "geoBlockedTrusted": true
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": "4K",
+          "avgBitrateMbps": 9.43,
+          "durationSec": 10145,
+          "videoCodec": "h264",
+          "audioCodec": "aac",
+          "fake4k": false
+        }
       }
     },
     "2.1080pKaynak": {
@@ -537,16 +588,26 @@
       },
       "quotas": {
         "movieMaxStreams": 4,
-        "seriesMaxStreams": 3
+        "seriesMaxStreams": 4
       },
       "telemetry": {
-        "effectiveMs": 2116,
+        "effectiveMs": 2025,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": "4K",
+          "avgBitrateMbps": 8.96,
+          "durationSec": 10142.6,
+          "videoCodec": "h264",
+          "audioCodec": "aac",
+          "fake4k": false
+        }
       }
     },
     "1.TurkceKaynak": {
@@ -578,13 +639,14 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3620,
+        "effectiveMs": 4009,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
         "seriesPass": 0,
         "seriesTotal": 2,
-        "geoBlockedTrusted": true
+        "geoBlockedTrusted": true,
+        "mediaProbe": null
       }
     },
     "2.TurkceKaynak": {
@@ -616,13 +678,23 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 5748,
+        "effectiveMs": 5847,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 1,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": null,
+          "avgBitrateMbps": 2.5,
+          "durationSec": 10143.8,
+          "videoCodec": "hls",
+          "audioCodec": null,
+          "fake4k": false
+        }
       }
     },
     "3.TurkceKaynak": {
@@ -654,13 +726,23 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 5786,
+        "effectiveMs": 6231,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 1,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": "1080p",
+          "avgBitrateMbps": 5,
+          "durationSec": 10143.8,
+          "videoCodec": "hls",
+          "audioCodec": null,
+          "fake4k": false
+        }
       }
     },
     "4.TurkceKaynak": {
@@ -692,13 +774,23 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 4820,
+        "effectiveMs": 5157,
         "speedSource": "runner_ip",
         "moviePass": 1,
         "movieTotal": 2,
         "seriesPass": 0,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": "1080p",
+          "avgBitrateMbps": 4,
+          "durationSec": 10144.7,
+          "videoCodec": "hls",
+          "audioCodec": null,
+          "fake4k": false
+        }
       }
     },
     "5.TurkceKaynak": {
@@ -730,13 +822,23 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 6605,
+        "effectiveMs": 6523,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": null,
+          "avgBitrateMbps": null,
+          "durationSec": 3689.6,
+          "videoCodec": "hls",
+          "audioCodec": null,
+          "fake4k": false
+        }
       }
     }
   }
