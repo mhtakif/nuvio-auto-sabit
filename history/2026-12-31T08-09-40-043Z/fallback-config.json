@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T15:03:26.785Z",
+  "generatedAt": "2026-12-31T06:42:40.590Z",
   "publicDistRepo": "mhtakif/nuvio-auto-sabit",
   "quotas": {
     "strictTotal": 50,
@@ -42,15 +42,15 @@
   "emptySlots": {
     "movie": {
       "http4k": 3,
-      "quality1080p": 3,
       "turkish": 10
     },
     "series": {
+      "torrent4k": 2,
       "http4k": 6,
       "turkish": 9
     },
-    "totalMovieEmpty": 16,
-    "totalSeriesEmpty": 15
+    "totalMovieEmpty": 13,
+    "totalSeriesEmpty": 17
   },
   "pools": {
     "torrent4k": {
@@ -60,7 +60,7 @@
       "movieTarget": 18,
       "seriesTarget": 18,
       "coveredMovie": 18,
-      "coveredSeries": 18,
+      "coveredSeries": 16,
       "activeIds": [
         "pipe",
         "peerflix",
@@ -91,13 +91,12 @@
       ],
       "standbyIds": [
         "mhta_4k__mhta_4k_bikiniflix",
-        "phuanh_4k__movy",
         "mhta_4k__mhta_ai_vumeto",
-        "mhta_4k__mhta_ai_pencarimovie",
         "mhta_4k__mhta_4k_sweetfox",
+        "mhta_4k__mhta_ai_pencarimovie",
+        "phuanh_4k__movy",
         "sa7ani_cb__dahmermovies",
-        "sa7ani_cb__dahmermovies_tv",
-        "phuanh_4k__7movies"
+        "sa7ani_cb__dahmermovies_tv"
       ],
       "quarantinedIds": [
         "mhta_4k__mhta_ai_kingcine",
@@ -108,6 +107,7 @@
         "sa7ani_cb__hdplay4u",
         "sa7ani_cb__castle",
         "sa7ani_cb__desiflix",
+        "phuanh_4k__7movies",
         "phuanh_4k__flystream",
         "nuvio_aio__4khdhub",
         "nuvio_aio__showbox",
@@ -138,17 +138,16 @@
       "slotCount": 2,
       "movieTarget": 6,
       "seriesTarget": 6,
-      "coveredMovie": 3,
+      "coveredMovie": 6,
       "coveredSeries": 6,
       "activeIds": [
         "bigbull_premium",
         "phuanh_direct__movy"
       ],
-      "standbyIds": [
-        "phuanh_direct__7movies"
-      ],
+      "standbyIds": [],
       "quarantinedIds": [
         "phuanh_direct__flystream",
+        "phuanh_direct__7movies",
         "yoruix_providers__4khdhub",
         "yoruix_providers__netmirror"
       ],
@@ -175,17 +174,17 @@
         "bigbull_tr__rectv"
       ],
       "standbyIds": [
+        "bigbull_tr__sinemaizle",
+        "bigbull_tr__webfilmizle",
+        "bigbull_tr__filmekseni",
         "bigbull_tr__hdfilmdelisi",
-        "bigbull_tr__dizirella",
-        "bigbull_tr__dizilab",
-        "bigbull_tr__kultfilmler"
+        "bigbull_tr__dizirella"
       ],
       "quarantinedIds": [
         "bigbull_tr__filmania",
         "bigbull_tr__yenikaynak",
         "bigbull_tr__liderfilm",
         "bigbull_tr__filmizlesene4k",
-        "bigbull_tr__kralfilmizle",
         "manitux_tr__hdfilmcehennemi",
         "manitux_tr__filmmakinesi",
         "manitux_tr__filmekseni",
@@ -208,7 +207,7 @@
     "1.4kTorrentKaynak": {
       "slotId": "1.4kTorrentKaynak",
       "poolId": "torrent4k",
-      "displayName": "1. 4K Torrent Kaynak",
+      "displayName": "1. Torrent Kaynak",
       "active": true,
       "source": {
         "id": "pipe",
@@ -229,10 +228,10 @@
       },
       "quotas": {
         "movieMaxStreams": 10,
-        "seriesMaxStreams": 8
+        "seriesMaxStreams": 6
       },
       "telemetry": {
-        "effectiveMs": 3444,
+        "effectiveMs": 4683,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -245,7 +244,7 @@
     "2.4kTorrentKaynak": {
       "slotId": "2.4kTorrentKaynak",
       "poolId": "torrent4k",
-      "displayName": "2. 4K Torrent Kaynak",
+      "displayName": "2. Torrent Kaynak",
       "active": true,
       "source": {
         "id": "peerflix",
@@ -267,7 +266,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 170,
+        "effectiveMs": 199,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -280,7 +279,7 @@
     "3.4kTorrentKaynak": {
       "slotId": "3.4kTorrentKaynak",
       "poolId": "torrent4k",
-      "displayName": "3. 4K Torrent Kaynak",
+      "displayName": "3. Torrent Kaynak",
       "active": true,
       "source": {
         "id": "omnistream",
@@ -300,11 +299,11 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 5,
-        "seriesMaxStreams": 3
+        "movieMaxStreams": 4,
+        "seriesMaxStreams": 4
       },
       "telemetry": {
-        "effectiveMs": 1179,
+        "effectiveMs": 1186,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -317,7 +316,7 @@
     "4.4kTorrentKaynak": {
       "slotId": "4.4kTorrentKaynak",
       "poolId": "torrent4k",
-      "displayName": "4. 4K Torrent Kaynak",
+      "displayName": "4. Torrent Kaynak",
       "active": true,
       "source": {
         "id": "guirepo_torrents",
@@ -335,13 +334,13 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 2,
-        "seriesMaxStreams": 5
+        "movieMaxStreams": 3,
+        "seriesMaxStreams": 6
       },
       "telemetry": {
-        "effectiveMs": 2966,
+        "effectiveMs": 2970,
         "speedSource": "runner_ip",
-        "moviePass": 1,
+        "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
@@ -352,7 +351,7 @@
     "1.4kHttpKaynak": {
       "slotId": "1.4kHttpKaynak",
       "poolId": "http4k",
-      "displayName": "1. 4K HTTP Kaynak",
+      "displayName": "1. HTTP Kaynak",
       "active": true,
       "source": {
         "id": "mhta_4k__mhta_4k_111477",
@@ -374,7 +373,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1216,
+        "effectiveMs": 1380,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -396,7 +395,7 @@
     "2.4kHttpKaynak": {
       "slotId": "2.4kHttpKaynak",
       "poolId": "http4k",
-      "displayName": "2. 4K HTTP Kaynak",
+      "displayName": "2. HTTP Kaynak",
       "active": true,
       "source": {
         "id": "mhta_4k__mhta_ai_candlestream",
@@ -418,7 +417,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1488,
+        "effectiveMs": 1509,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -440,7 +439,7 @@
     "3.4kHttpKaynak": {
       "slotId": "3.4kHttpKaynak",
       "poolId": "http4k",
-      "displayName": "3. 4K HTTP Kaynak",
+      "displayName": "3. HTTP Kaynak",
       "active": true,
       "source": {
         "id": "mhta_4k__mhta_ai_cuebox",
@@ -462,7 +461,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1624,
+        "effectiveMs": 1370,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -484,7 +483,7 @@
     "4.4kHttpKaynak": {
       "slotId": "4.4kHttpKaynak",
       "poolId": "http4k",
-      "displayName": "4. 4K HTTP Kaynak",
+      "displayName": "4. HTTP Kaynak",
       "active": true,
       "source": {
         "id": "mhta_4k__mhta_ai_thugtv_film4k",
@@ -505,7 +504,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1496,
+        "effectiveMs": 3338,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -527,7 +526,7 @@
     "1.1080pKaynak": {
       "slotId": "1.1080pKaynak",
       "poolId": "quality1080p",
-      "displayName": "1. 1080p Kaynak",
+      "displayName": "1. Kaliteli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_premium",
@@ -545,7 +544,7 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 4,
+        "movieMaxStreams": 3,
         "seriesMaxStreams": 3
       },
       "telemetry": {
@@ -562,7 +561,7 @@
     "2.1080pKaynak": {
       "slotId": "2.1080pKaynak",
       "poolId": "quality1080p",
-      "displayName": "2. 1080p Kaynak",
+      "displayName": "2. Kaliteli Kaynak",
       "active": true,
       "source": {
         "id": "phuanh_direct__movy",
@@ -580,23 +579,23 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 3,
+        "movieMaxStreams": 4,
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 787,
+        "effectiveMs": 2226,
         "speedSource": "runner_ip",
-        "moviePass": 0,
+        "moviePass": 2,
         "movieTotal": 2,
-        "seriesPass": 1,
+        "seriesPass": 2,
         "seriesTotal": 2,
         "geoBlockedTrusted": false,
         "mediaProbe": {
           "status": "VERIFIED",
           "verified": true,
           "realResolution": "4K",
-          "avgBitrateMbps": 12.57,
-          "durationSec": 3689.5,
+          "avgBitrateMbps": 8.96,
+          "durationSec": 10142.6,
           "videoCodec": "h264",
           "audioCodec": "aac",
           "fake4k": false
@@ -606,7 +605,7 @@
     "1.TurkceKaynak": {
       "slotId": "1.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "1. Türkçe Kaynak",
+      "displayName": "1. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__filmizyon",
@@ -632,7 +631,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3082,
+        "effectiveMs": 3902,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
@@ -645,7 +644,7 @@
     "2.TurkceKaynak": {
       "slotId": "2.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "2. Türkçe Kaynak",
+      "displayName": "2. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__hdfilmizlebest",
@@ -671,7 +670,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 4705,
+        "effectiveMs": 5427,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -693,7 +692,7 @@
     "3.TurkceKaynak": {
       "slotId": "3.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "3. Türkçe Kaynak",
+      "displayName": "3. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__setfilmizle",
@@ -719,7 +718,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 5181,
+        "effectiveMs": 5955,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -741,7 +740,7 @@
     "4.TurkceKaynak": {
       "slotId": "4.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "4. Türkçe Kaynak",
+      "displayName": "4. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__hdfilmcehennemi2",
@@ -767,7 +766,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3851,
+        "effectiveMs": 5073,
         "speedSource": "runner_ip",
         "moviePass": 1,
         "movieTotal": 2,
@@ -789,7 +788,7 @@
     "5.TurkceKaynak": {
       "slotId": "5.TurkceKaynak",
       "poolId": "turkish",
-      "displayName": "5. Türkçe Kaynak",
+      "displayName": "5. Yerli Kaynak",
       "active": true,
       "source": {
         "id": "bigbull_tr__rectv",
@@ -815,7 +814,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 5818,
+        "effectiveMs": 6508,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
