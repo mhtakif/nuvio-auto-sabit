@@ -1,8 +1,8 @@
 # Karantina ve Erişim Raporu
 
-- Son güncelleme: 2026-12-30T14:28:01.720Z
-- Karantinadaki kaynak sayısı: **48**
-- Runner IP 403/CF muafiyeti (karantinaya alınmayan): **17**
+- Son güncelleme: 2026-12-31T00:16:08.113Z
+- Karantinadaki kaynak sayısı: **50**
+- Runner IP 403/CF muafiyeti (karantinaya alınmayan): **18**
 
 ## Karantinadaki Kaynaklar
 
@@ -40,7 +40,9 @@
 | `nuvio_aio__showbox` | 3 | Desteklenmeyen require: crypto-js | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
 | `nuvio_aio__vidsrc` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
 | `nuvio_aio__vixsrc` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `phuanh_4k__7movies` | 3 | Zaman aşımı (6000 ms) | 2026-12-30T21:42:30.115Z | 2026-12-31T21:42:30.115Z |
 | `phuanh_4k__flystream` | 3 | QuickJS uyumsuz: process.* QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
+| `phuanh_direct__7movies` | 3 | Zaman aşımı (6000 ms) | 2026-12-30T21:42:30.115Z | 2026-12-31T21:42:30.115Z |
 | `phuanh_direct__flystream` | 3 | QuickJS uyumsuz: process.* QuickJS içinde yok | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
 | `sa7ani_cb__4khdhub` | 3 | 0 akış döndü | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
 | `sa7ani_cb__castle` | 3 | QuickJS uyumsuz: Node yerleşik modül require() yasak | 2026-12-30T10:41:07.237Z | 2026-12-31T10:41:07.237Z |
@@ -59,20 +61,21 @@
 
 ## Runner IP 403 / Cloudflare Muafiyeti (Ev Ağı Korunuyor)
 
-- `yoruix_providers__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
-- `yoruix_providers__moviesmod`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
-- `yoruix_providers__dahmermovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
-- `yoruix_providers__streamflix`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 7)
-- `nuvio_aio__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
-- `nuvio_aio__1shows`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
-- `yoruix_4k__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
-- `yoruix_4k__streamflix`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 7)
-- `yoruix_4k__moviesmod`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
-- `yoruix_4k__dahmermovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 13)
+- `yoruix_providers__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
+- `yoruix_providers__moviesmod`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
+- `yoruix_providers__dahmermovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
+- `yoruix_providers__streamflix`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 12)
+- `nuvio_aio__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
+- `nuvio_aio__1shows`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
+- `yoruix_4k__uhdmovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
+- `yoruix_4k__streamflix`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 12)
+- `yoruix_4k__moviesmod`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
+- `yoruix_4k__dahmermovies`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 18)
 - `bigbull_tr__dizifilmizle`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 2)
-- `bigbull_tr__dizirella`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 7)
-- `bigbull_tr__hdfilmdelisi`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 7)
-- `bigbull_tr__kultfilmler`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 6)
-- `mhta_4k__mhta_ai_pencarimovie`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 5)
-- `bigbull_tr__dizilab`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 5)
-- `bigbull_tr__filmizyon`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 3)
+- `bigbull_tr__dizirella`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 12)
+- `bigbull_tr__hdfilmdelisi`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 12)
+- `bigbull_tr__kultfilmler`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 10)
+- `mhta_4k__mhta_ai_pencarimovie`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 10)
+- `bigbull_tr__dizilab`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 9)
+- `bigbull_premium`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 4)
+- `bigbull_tr__filmizyon`: Runner IP 403 / Cloudflare engeli (muafiyet sayısı: 8)
