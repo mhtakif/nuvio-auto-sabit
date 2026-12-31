@@ -10,7 +10,7 @@
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"2.1080pKaynak","poolId":"quality1080p","displayName":"2. Kaliteli Kaynak","active":true,"source":{"id":"phuanh_direct__movy","name":"Movy (Phuanh Direct Streams)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/phuanh004/direct-streams-providers/main/providers/movy.js","addonRoot":null,"providerId":"phuanh_direct__movy","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":4,"seriesMaxStreams":3},"telemetry":{"effectiveMs":1731,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":1,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"4K","avgBitrateMbps":5.34,"durationSec":10142.6,"videoCodec":"h264","audioCodec":"aac","fake4k":false}}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"2.1080pKaynak","poolId":"quality1080p","displayName":"2. Kaliteli Kaynak","active":true,"source":{"id":"phuanh_direct__movy","name":"Movy (Phuanh Direct Streams)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/phuanh004/direct-streams-providers/main/providers/movy.js","addonRoot":null,"providerId":"phuanh_direct__movy","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":3},"telemetry":{"effectiveMs":1223,"speedSource":"runner_ip","moviePass":1,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"4K","avgBitrateMbps":5.34,"durationSec":10142.6,"videoCodec":"h264","audioCodec":"aac","fake4k":false}}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
@@ -31,6 +31,7 @@
         return {
           scoring: cfg.scoring || FALLBACK.scoring,
           resolutions: cfg.resolutions || FALLBACK.resolutions,
+          poolOverrides: cfg.poolOverrides || FALLBACK.poolOverrides || {},
           slot: cfg.slots[SLOT_ID]
         };
       }
@@ -265,8 +266,10 @@
   }
 
   function processStreams(rawList, cfg, slotCfg, isSeries, season, episode) {
-    var scoring = cfg.scoring || FALLBACK.scoring;
-    var resCfg = cfg.resolutions || FALLBACK.resolutions;
+    var poolOv = (cfg.poolOverrides && cfg.poolOverrides[POOL_ID]) ? cfg.poolOverrides[POOL_ID] : null;
+    var scoring = Object.assign({}, cfg.scoring || FALLBACK.scoring, (poolOv && poolOv.scoring) || {});
+    var resCfg = Object.assign({}, cfg.resolutions || FALLBACK.resolutions, (poolOv && poolOv.resolutions) || {});
+    var hasCustomRes = Boolean(poolOv && poolOv.resolutions);
     var allowTorrent = POOL_ID === "torrent4k";
     var srcName = (slotCfg.source && slotCfg.source.name) ? slotCfg.source.name : DISPLAY_NAME;
     var map = {};
@@ -414,6 +417,12 @@
       }
     } else {
       var filt = all.filter(function(e) {
+        if (hasCustomRes) {
+          if (e.res === "4K" || e.res === "1440p") return !!resCfg.allow4k;
+          if (e.res === "1080p") return !!resCfg.allow1080p;
+          if (e.res === "720p") return !!resCfg.allow720p;
+          return false;
+        }
         if (POOL_ID === "torrent4k" || POOL_ID === "http4k") return e.res === "4K" || e.res === "1440p";
         if (POOL_ID === "quality1080p") return e.res === "1080p" || (resCfg.allow4k && e.res === "4K");
         return true;

@@ -1,7 +1,7 @@
 {
   "name": "Nuvio Auto Sabit",
   "version": "1.0.0",
-  "description": "15 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2026-12-30T21:03:09.151Z)",
+  "description": "15 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2026-12-31T08:09:15.157Z)",
   "author": "mhtakif",
   "scrapers": [
     {
@@ -166,7 +166,7 @@
     },
     {
       "id": "auto-hub-1-turkcekaynak",
-      "name": "1. Türkçe Kaynak",
+      "name": "1. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/1.TurkceKaynak.js",
@@ -181,7 +181,7 @@
     },
     {
       "id": "auto-hub-2-turkcekaynak",
-      "name": "2. Türkçe Kaynak",
+      "name": "2. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/2.TurkceKaynak.js",
@@ -196,7 +196,7 @@
     },
     {
       "id": "auto-hub-3-turkcekaynak",
-      "name": "3. Türkçe Kaynak",
+      "name": "3. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/3.TurkceKaynak.js",
@@ -211,7 +211,7 @@
     },
     {
       "id": "auto-hub-4-turkcekaynak",
-      "name": "4. Türkçe Kaynak",
+      "name": "4. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/4.TurkceKaynak.js",
@@ -226,7 +226,7 @@
     },
     {
       "id": "auto-hub-5-turkcekaynak",
-      "name": "5. Türkçe Kaynak",
+      "name": "5. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
       "version": "1.0.0",
       "filename": "slots/5.TurkceKaynak.js",
