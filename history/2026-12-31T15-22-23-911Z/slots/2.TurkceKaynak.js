@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 1. Torrent Kaynak (1.4kTorrentKaynak)
+// Sabit Slot Calistirici — 2. Yerli Kaynak (2.TurkceKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "1.4kTorrentKaynak";
-  var DISPLAY_NAME = "1. Torrent Kaynak";
-  var POOL_ID = "torrent4k";
+  var SLOT_ID = "2.TurkceKaynak";
+  var DISPLAY_NAME = "2. Yerli Kaynak";
+  var POOL_ID = "turkish";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"1.4kTorrentKaynak","poolId":"torrent4k","displayName":"1. Torrent Kaynak","active":true,"source":{"id":"pipe","name":"Pipe","kind":"stremio","url":"https://pipe.boringways.workers.dev/manifest.json","addonRoot":"https://pipe.boringways.workers.dev","providerId":"pipe","idPrefixes":["tt","kitsu"],"supportedTypes":["movie","series","anime"]},"quotas":{"movieMaxStreams":10,"seriesMaxStreams":8},"telemetry":{"effectiveMs":5156,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":null}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"2.TurkceKaynak","poolId":"turkish","displayName":"2. Yerli Kaynak","active":true,"source":{"id":"bigbull_tr__hdfilmcehennemi2","name":"HDFilmCehennemi2 (BigBull TR)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdfilmcehennemi2.js","addonRoot":null,"providerId":"bigbull_tr__hdfilmcehennemi2","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":5,"seriesMaxStreams":5,"trHighQualityMovie":3,"trDubAudioMovie":2,"trHighQualitySeries":3,"trDubAudioSeries":2},"telemetry":{"effectiveMs":7591,"speedSource":"runner_ip","moviePass":1,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"1080p","avgBitrateMbps":4,"durationSec":10144.7,"videoCodec":"hls","audioCodec":null,"fake4k":false}}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
@@ -31,6 +31,7 @@
         return {
           scoring: cfg.scoring || FALLBACK.scoring,
           resolutions: cfg.resolutions || FALLBACK.resolutions,
+          poolOverrides: cfg.poolOverrides || FALLBACK.poolOverrides || {},
           slot: cfg.slots[SLOT_ID]
         };
       }
@@ -265,8 +266,10 @@
   }
 
   function processStreams(rawList, cfg, slotCfg, isSeries, season, episode) {
-    var scoring = cfg.scoring || FALLBACK.scoring;
-    var resCfg = cfg.resolutions || FALLBACK.resolutions;
+    var poolOv = (cfg.poolOverrides && cfg.poolOverrides[POOL_ID]) ? cfg.poolOverrides[POOL_ID] : null;
+    var scoring = Object.assign({}, cfg.scoring || FALLBACK.scoring, (poolOv && poolOv.scoring) || {});
+    var resCfg = Object.assign({}, cfg.resolutions || FALLBACK.resolutions, (poolOv && poolOv.resolutions) || {});
+    var hasCustomRes = Boolean(poolOv && poolOv.resolutions);
     var allowTorrent = POOL_ID === "torrent4k";
     var srcName = (slotCfg.source && slotCfg.source.name) ? slotCfg.source.name : DISPLAY_NAME;
     var map = {};
@@ -414,6 +417,12 @@
       }
     } else {
       var filt = all.filter(function(e) {
+        if (hasCustomRes) {
+          if (e.res === "4K" || e.res === "1440p") return !!resCfg.allow4k;
+          if (e.res === "1080p") return !!resCfg.allow1080p;
+          if (e.res === "720p") return !!resCfg.allow720p;
+          return false;
+        }
         if (POOL_ID === "torrent4k" || POOL_ID === "http4k") return e.res === "4K" || e.res === "1440p";
         if (POOL_ID === "quality1080p") return e.res === "1080p" || (resCfg.allow4k && e.res === "4K");
         return true;

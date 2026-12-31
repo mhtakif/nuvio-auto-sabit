@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 1. Türkçe Kaynak (1.TurkceKaynak)
+// Sabit Slot Calistirici — 1. Kaliteli Kaynak (1.1080pKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "1.TurkceKaynak";
-  var DISPLAY_NAME = "1. Türkçe Kaynak";
-  var POOL_ID = "turkish";
+  var SLOT_ID = "1.1080pKaynak";
+  var DISPLAY_NAME = "1. Kaliteli Kaynak";
+  var POOL_ID = "quality1080p";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"slot":{"slotId":"1.TurkceKaynak","poolId":"turkish","displayName":"1. Türkçe Kaynak","active":true,"source":{"id":"bigbull_tr__filmizyon","name":"Filmizyon (BigBull TR)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmizyon.js","addonRoot":null,"providerId":"bigbull_tr__filmizyon","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":8,"seriesMaxStreams":8,"trHighQualityMovie":3,"trDubAudioMovie":2,"trHighQualitySeries":3,"trDubAudioSeries":2},"telemetry":{"effectiveMs":3598,"speedSource":"runner_ip","moviePass":0,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":true,"mediaProbe":null}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"1.1080pKaynak","poolId":"quality1080p","displayName":"1. Kaliteli Kaynak","active":true,"source":{"id":"bigbull_premium","name":"BigBullApp Premium","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/bigbullpremium.js","addonRoot":null,"providerId":"bigbull_premium","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":4},"telemetry":{"effectiveMs":6002,"speedSource":"runner_ip","moviePass":0,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":true,"mediaProbe":null}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
@@ -31,6 +31,7 @@
         return {
           scoring: cfg.scoring || FALLBACK.scoring,
           resolutions: cfg.resolutions || FALLBACK.resolutions,
+          poolOverrides: cfg.poolOverrides || FALLBACK.poolOverrides || {},
           slot: cfg.slots[SLOT_ID]
         };
       }
@@ -265,8 +266,10 @@
   }
 
   function processStreams(rawList, cfg, slotCfg, isSeries, season, episode) {
-    var scoring = cfg.scoring || FALLBACK.scoring;
-    var resCfg = cfg.resolutions || FALLBACK.resolutions;
+    var poolOv = (cfg.poolOverrides && cfg.poolOverrides[POOL_ID]) ? cfg.poolOverrides[POOL_ID] : null;
+    var scoring = Object.assign({}, cfg.scoring || FALLBACK.scoring, (poolOv && poolOv.scoring) || {});
+    var resCfg = Object.assign({}, cfg.resolutions || FALLBACK.resolutions, (poolOv && poolOv.resolutions) || {});
+    var hasCustomRes = Boolean(poolOv && poolOv.resolutions);
     var allowTorrent = POOL_ID === "torrent4k";
     var srcName = (slotCfg.source && slotCfg.source.name) ? slotCfg.source.name : DISPLAY_NAME;
     var map = {};
@@ -414,6 +417,12 @@
       }
     } else {
       var filt = all.filter(function(e) {
+        if (hasCustomRes) {
+          if (e.res === "4K" || e.res === "1440p") return !!resCfg.allow4k;
+          if (e.res === "1080p") return !!resCfg.allow1080p;
+          if (e.res === "720p") return !!resCfg.allow720p;
+          return false;
+        }
         if (POOL_ID === "torrent4k" || POOL_ID === "http4k") return e.res === "4K" || e.res === "1440p";
         if (POOL_ID === "quality1080p") return e.res === "1080p" || (resCfg.allow4k && e.res === "4K");
         return true;

@@ -10,7 +10,7 @@
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"1.1080pKaynak","poolId":"quality1080p","displayName":"1. Kaliteli Kaynak","active":true,"source":{"id":"bigbull_premium","name":"BigBullApp Premium","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/bigbullpremium.js","addonRoot":null,"providerId":"bigbull_premium","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":4},"telemetry":{"effectiveMs":6002,"speedSource":"runner_ip","moviePass":0,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":true,"mediaProbe":null}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"1.1080pKaynak","poolId":"quality1080p","displayName":"1. Kaliteli Kaynak","active":true,"source":{"id":"bigbull_premium","name":"BigBullApp Premium","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/bigbullpremium.js","addonRoot":null,"providerId":"bigbull_premium","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":3},"telemetry":{"effectiveMs":6003,"speedSource":"runner_ip","moviePass":0,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":true,"mediaProbe":null}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
@@ -39,18 +39,26 @@
     });
   }
 
-  var imdbCache = globalScope.__nahImdbCache || (globalScope.__nahImdbCache = {});
-  function resolveImdbId(tmdbId, mediaType) {
+  var metaCache = globalScope.__nahMetaCache || (globalScope.__nahMetaCache = {});
+  function resolveTmdbMeta(tmdbId, mediaType) {
     var sId = String(tmdbId || "").trim();
-    if (/^tt\d+/i.test(sId)) return Promise.resolve(sId);
+    if (/^tt\d+/i.test(sId)) return Promise.resolve({ imdbId: sId, titles: [] });
     var t = (mediaType === "tv" || mediaType === "series") ? "tv" : "movie";
     var key = t + ":" + sId;
-    if (imdbCache[key]) return Promise.resolve(imdbCache[key]);
-    var url = "https://api.themoviedb.org/3/" + t + "/" + encodeURIComponent(sId) + "/external_ids?api_key=" + TMDB_KEY;
+    if (metaCache[key]) return Promise.resolve(metaCache[key]);
+    var url = "https://api.themoviedb.org/3/" + t + "/" + encodeURIComponent(sId) + "?api_key=" + TMDB_KEY + "&language=en-US&append_to_response=external_ids";
     return fetchJsonSafe(url).then(function(d) {
-      var imdb = d && d.imdb_id ? String(d.imdb_id) : "";
-      if (imdb) imdbCache[key] = imdb;
-      return imdb;
+      var imdb = (d && d.external_ids && d.external_ids.imdb_id) ? String(d.external_ids.imdb_id) : ((d && d.imdb_id) ? String(d.imdb_id) : "");
+      var titles = [];
+      if (d) {
+        if (d.name) titles.push(String(d.name));
+        if (d.original_name && titles.indexOf(String(d.original_name)) === -1) titles.push(String(d.original_name));
+        if (d.title) titles.push(String(d.title));
+        if (d.original_title && titles.indexOf(String(d.original_title)) === -1) titles.push(String(d.original_title));
+      }
+      var res = { imdbId: imdb, titles: titles };
+      if (imdb || titles.length > 0) metaCache[key] = res;
+      return res;
     });
   }
 
@@ -94,31 +102,127 @@
     return mag;
   }
 
-  function matchEpisode(item, season, episode) {
+  var STOPWORDS = { the:1, and:1, for:1, with:1, from:1, into:1, over:1, after:1, part:1, la:1, el:1, los:1, las:1, de:1, del:1, der:1, die:1, das:1, les:1, des:1, une:1, bir:1, ve:1 };
+  function normWords(s) {
+    return String(s || "").toLowerCase()
+      .replace(/[áàâä]/g, "a").replace(/[éèêë]/g, "e").replace(/[íìîïı]/g, "i")
+      .replace(/[óòôö]/g, "o").replace(/[úùûü]/g, "u").replace(/ç/g, "c")
+      .replace(/ñ/g, "n").replace(/ş/g, "s").replace(/ğ/g, "g")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function matchShowTitle(item, expectedTitles) {
+    if (!Array.isArray(expectedTitles) || expectedTitles.length === 0) return true;
+    var hay = " " + normWords([
+      item && item.behaviorHints && item.behaviorHints.filename || "",
+      item && item.title || "",
+      item && item.description || "",
+      item && item.name || ""
+    ].join(" ")) + " ";
+    if (!hay.trim()) return true;
+    for (var ti = 0; ti < expectedTitles.length; ti++) {
+      var all = normWords(expectedTitles[ti]).split(/\s+/);
+      var toks = [];
+      for (var wi = 0; wi < all.length; wi++) {
+        var w = all[wi];
+        if (w.length >= 3 && !STOPWORDS[w] && !/^(?:19|20)\d{2}$/.test(w)) toks.push(w);
+      }
+      if (toks.length === 0) {
+        for (var wj = 0; wj < all.length; wj++) { if (all[wj].length >= 2) toks.push(all[wj]); }
+      }
+      if (toks.length === 0) continue;
+      var hits = 0;
+      for (var k = 0; k < toks.length; k++) {
+        var tk = toks[k];
+        if (hay.indexOf(" " + tk + " ") !== -1 || (tk.length >= 4 && hay.indexOf(tk) !== -1) || (tk.length >= 7 && hay.indexOf(" " + tk.slice(0, 6)) !== -1)) hits++;
+      }
+      var req = toks.length <= 2 ? toks.length : Math.ceil(toks.length * 0.6);
+      if (hits >= req) return true;
+    }
+    return false;
+  }
+
+  function matchEpisode(item, season, episode, expectedTitles) {
     var ts = Number(season), te = Number(episode);
     if (!ts || !te) return true;
+    var rawUrl = String(item && item.url || "").trim();
+    var isTor = Boolean(item && item.infoHash) || /^magnet:/i.test(rawUrl);
     var text = [
       item && item.behaviorHints && item.behaviorHints.filename || "",
       item && item.title || "",
       item && item.description || "",
       item && item.name || "",
-      item && item.url || ""
+      isTor ? "" : rawUrl
     ].join(" ");
-    var se = [], m, re = /s(\d{1,2})[\s._-]*e(\d{1,3})(?:[\s._-]*(?:e|-)?(\d{1,3}))?/gi;
+    if (!text.trim()) return false;
+
+    if (isTor) {
+      if (!matchShowTitle(item, expectedTitles)) return false;
+      // Nuvio TV LocalScraperResult drops fileIdx -> reject fileIdx > 0 & season packs so wrong episode never plays!
+      if (typeof (item && item.fileIdx) === "number" && item.fileIdx > 0) return false;
+      if (/(?:^|[^a-z0-9])(complete[\s._-]*(?:series|season|s\d{1,2})?|season[\s._-]*pack|full[\s._-]*season|all[\s._-]*episodes|integral|boxset|collection|batch)(?:$|[^a-z0-9])/i.test(text)) return false;
+      if (/(?:^|[^a-z0-9])s\d{1,2}\s*[-~]\s*s?\d{1,2}(?:$|[^a-z0-9])/i.test(text)) return false;
+      if (/(?:season|temporada|sezon)[\s._-]*\d{1,2}\s*[-~]\s*\d{1,2}/i.test(text)) return false;
+      if (/cap\.?\s*\d{3,4}\s*[_-]\s*\d{3,4}/i.test(text)) return false;
+    }
+
+    var se = [], m, re = /s(\d{1,2})[\s._-]*e(\d{1,3})(?:[\s._-]*(?:e|-)[\s._-]*(\d{1,3}))?/gi;
     while ((m = re.exec(text)) !== null) {
       se.push({ s: Number(m[1]), a: Number(m[2]), b: m[3] ? Number(m[3]) : Number(m[2]) });
     }
     if (se.length > 0) {
-      for (var i = 0; i < se.length; i++) {
-        if (se[i].s === ts && te >= se[i].a && te <= Math.max(se[i].a, se[i].b)) return true;
+      if (isTor) {
+        var seenSe = {};
+        for (var i = 0; i < se.length; i++) {
+          if (se[i].b > se[i].a) return false;
+          seenSe[se[i].s + "x" + se[i].a] = 1;
+        }
+        if (Object.keys(seenSe).length > 1) return false;
+        return se[0].s === ts && se[0].a === te;
+      }
+      for (var j = 0; j < se.length; j++) {
+        if (se[j].s === ts && te >= se[j].a && te <= Math.max(se[j].a, se[j].b)) return true;
       }
       return false;
     }
-    var xm = text.match(/(?:^|[^a-z0-9])(\d{1,2})x(\d{1,3})(?:$|[^a-z0-9])/i);
-    if (xm) return Number(xm[1]) === ts && Number(xm[2]) === te;
-    var hasFileIdx = typeof (item && item.fileIdx) === "number" && item.fileIdx >= 0;
-    if (hasFileIdx) return true;
-    return /^https?:\/\//i.test(String(item && item.url || "")) && !(item && item.infoHash);
+
+    var xArr = [], xm, xRe = /(?:^|[^a-z0-9])(\d{1,2})x(\d{1,3})(?:$|[^a-z0-9])/gi;
+    while ((xm = xRe.exec(text)) !== null) xArr.push({ s: Number(xm[1]), e: Number(xm[2]) });
+    if (xArr.length > 0) {
+      if (isTor) {
+        var seenX = {};
+        for (var xi = 0; xi < xArr.length; xi++) seenX[xArr[xi].s + "x" + xArr[xi].e] = 1;
+        if (Object.keys(seenX).length > 1) return false;
+      }
+      for (var xj = 0; xj < xArr.length; xj++) {
+        if (xArr[xj].s === ts && xArr[xj].e === te) return true;
+      }
+      return false;
+    }
+
+    var vm = text.match(/(?:season|sezon|temporada)[\s._:-]*(\d{1,2})[\s\S]{0,24}?(?:episode|bolum|bölüm|ep|cap\.?)[\s._:-]*(\d{1,3})/i);
+    if (vm) return Number(vm[1]) === ts && Number(vm[2]) === te;
+
+    var caps = [], cm, capRe = /(?:\[|\b)cap\.?\s*(\d{3,4})(?:\]|\b)/gi;
+    while ((cm = capRe.exec(text)) !== null) {
+      var cr = cm[1];
+      caps.push({ s: Number(cr.slice(0, cr.length - 2)), e: Number(cr.slice(-2)) });
+    }
+    if (caps.length > 0) {
+      if (isTor) {
+        var seenC = {};
+        for (var ci = 0; ci < caps.length; ci++) seenC[caps[ci].s + "x" + caps[ci].e] = 1;
+        if (Object.keys(seenC).length > 1) return false;
+      }
+      for (var cj = 0; cj < caps.length; cj++) {
+        if (caps[cj].s === ts && caps[cj].e === te) return true;
+      }
+      return false;
+    }
+
+    if (isTor) return false;
+    var otherS = text.match(/(?:^|[^a-z0-9])s(\d{2})(?:$|[^a-z0-9])/i);
+    if (otherS && Number(otherS[1]) !== ts) return false;
+    return /^https?:\/\//i.test(rawUrl);
   }
 
   function parseSizeGb(item, txt) {
@@ -265,7 +369,7 @@
     };
   }
 
-  function processStreams(rawList, cfg, slotCfg, isSeries, season, episode) {
+  function processStreams(rawList, cfg, slotCfg, isSeries, season, episode, expectedTitles) {
     var poolOv = (cfg.poolOverrides && cfg.poolOverrides[POOL_ID]) ? cfg.poolOverrides[POOL_ID] : null;
     var scoring = Object.assign({}, cfg.scoring || FALLBACK.scoring, (poolOv && poolOv.scoring) || {});
     var resCfg = Object.assign({}, cfg.resolutions || FALLBACK.resolutions, (poolOv && poolOv.resolutions) || {});
@@ -284,7 +388,7 @@
       var hasTor = !!hash || /^magnet:\?/i.test(url);
       if (hasHttp && isFakeHtml(url)) continue;
       if (!hasHttp && !(allowTorrent && hasTor)) continue;
-      if (isSeries && !matchEpisode(it, season, episode)) continue;
+      if (isSeries && !matchEpisode(it, season, episode, expectedTitles)) continue;
 
       var dkey = hasHttp ? ("u:" + url.split("#")[0]) : ("h:" + hash + ":" + (typeof it.fileIdx === "number" ? it.fileIdx : ""));
       if (!dkey) continue;
@@ -307,6 +411,7 @@
       var effGb = (gb <= 0 && res === "4K") ? Number(scoring.unknownSize4kVirtualGb || 15) : gb;
       var seeds = hasTor ? parseSeeders(it, txt) : null;
       if (hasTor && seeds === 0) continue;
+      if (isSeries && hasTor && gb > 45) continue;
 
       var rich = extractRichMeta(it, txt, url, hasHttp, hasTor);
       var isDv = rich.isDv;
@@ -471,13 +576,14 @@
   function runStremio(source, tmdbId, isSeries, season, episode) {
     var sType = isSeries ? "series" : "movie";
     var suffix = isSeries ? (":" + (season || 1) + ":" + (episode || 1)) : "";
-    return resolveImdbId(tmdbId, isSeries ? "tv" : "movie").then(function(imdbId) {
+    return resolveTmdbMeta(tmdbId, isSeries ? "tv" : "movie").then(function(meta) {
+      var imdbId = meta && meta.imdbId ? meta.imdbId : "";
       var prefixes = Array.isArray(source.idPrefixes) ? source.idPrefixes : ["tt"];
       var id = (imdbId && prefixes.indexOf("tt") !== -1) ? (imdbId + suffix) : ("tmdb:" + tmdbId + suffix);
       var root = String(source.addonRoot || source.url || "").replace(/\/manifest\.json.*$/i, "").replace(/\/+$/, "");
       var ep = root + "/stream/" + sType + "/" + encodeURIComponent(id) + ".json";
       return fetchJsonSafe(ep, { Referer: root + "/" }).then(function(d) {
-        return (d && Array.isArray(d.streams)) ? d.streams : [];
+        return { streams: (d && Array.isArray(d.streams)) ? d.streams : [], titles: (meta && meta.titles) || [] };
       });
     });
   }
@@ -510,11 +616,13 @@
     return loadLiveConfig().then(function(cfg) {
       var slotCfg = cfg.slot;
       if (!slotCfg || !slotCfg.active || !slotCfg.source) return [];
-      var p = slotCfg.source.kind === "stremio"
-        ? runStremio(slotCfg.source, tmdbId, isSeries, season, episode)
-        : runBundledJs(slotCfg.source, tmdbId, isSeries, season, episode);
-      return p.then(function(raw) {
-        return processStreams(raw, cfg, slotCfg, isSeries, season, episode);
+      if (slotCfg.source.kind === "stremio") {
+        return runStremio(slotCfg.source, tmdbId, isSeries, season, episode).then(function(res) {
+          return processStreams(res.streams, cfg, slotCfg, isSeries, season, episode, res.titles);
+        });
+      }
+      return runBundledJs(slotCfg.source, tmdbId, isSeries, season, episode).then(function(raw) {
+        return processStreams(raw, cfg, slotCfg, isSeries, season, episode, []);
       });
     }).catch(function() { return []; });
   }
