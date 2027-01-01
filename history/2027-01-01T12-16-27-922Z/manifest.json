@@ -1,14 +1,14 @@
 {
   "name": "Nuvio Auto Sabit",
-  "version": "1.0.0",
-  "description": "15 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2026-12-31T08:09:15.157Z)",
+  "version": "1.1.0",
+  "description": "15 sabit slot · Film 50 / Dizi 50 · Sıfır güncelleme mimarisi (son bakım: 2027-01-01T07:08:51.407Z)",
   "author": "mhtakif",
   "scrapers": [
     {
       "id": "auto-hub-1-4ktorrentkaynak",
       "name": "1. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/1.4kTorrentKaynak.js",
       "supportedTypes": [
         "movie",
@@ -24,7 +24,7 @@
       "id": "auto-hub-2-4ktorrentkaynak",
       "name": "2. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/2.4kTorrentKaynak.js",
       "supportedTypes": [
         "movie",
@@ -40,7 +40,7 @@
       "id": "auto-hub-3-4ktorrentkaynak",
       "name": "3. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/3.4kTorrentKaynak.js",
       "supportedTypes": [
         "movie",
@@ -56,7 +56,7 @@
       "id": "auto-hub-4-4ktorrentkaynak",
       "name": "4. Torrent Kaynak",
       "description": "Sabit slot (torrent4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/4.4kTorrentKaynak.js",
       "supportedTypes": [
         "movie",
@@ -72,7 +72,7 @@
       "id": "auto-hub-1-4khttpkaynak",
       "name": "1. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/1.4kHttpKaynak.js",
       "supportedTypes": [
         "movie",
@@ -88,7 +88,7 @@
       "id": "auto-hub-2-4khttpkaynak",
       "name": "2. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/2.4kHttpKaynak.js",
       "supportedTypes": [
         "movie",
@@ -104,7 +104,7 @@
       "id": "auto-hub-3-4khttpkaynak",
       "name": "3. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/3.4kHttpKaynak.js",
       "supportedTypes": [
         "movie",
@@ -120,7 +120,7 @@
       "id": "auto-hub-4-4khttpkaynak",
       "name": "4. HTTP Kaynak",
       "description": "Sabit slot (http4k) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/4.4kHttpKaynak.js",
       "supportedTypes": [
         "movie",
@@ -136,7 +136,7 @@
       "id": "auto-hub-1-1080pkaynak",
       "name": "1. Kaliteli Kaynak",
       "description": "Sabit slot (quality1080p) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/1.1080pKaynak.js",
       "supportedTypes": [
         "movie",
@@ -152,7 +152,7 @@
       "id": "auto-hub-2-1080pkaynak",
       "name": "2. Kaliteli Kaynak",
       "description": "Sabit slot (quality1080p) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/2.1080pKaynak.js",
       "supportedTypes": [
         "movie",
@@ -168,7 +168,7 @@
       "id": "auto-hub-1-turkcekaynak",
       "name": "1. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/1.TurkceKaynak.js",
       "supportedTypes": [
         "movie",
@@ -183,7 +183,7 @@
       "id": "auto-hub-2-turkcekaynak",
       "name": "2. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/2.TurkceKaynak.js",
       "supportedTypes": [
         "movie",
@@ -198,7 +198,7 @@
       "id": "auto-hub-3-turkcekaynak",
       "name": "3. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/3.TurkceKaynak.js",
       "supportedTypes": [
         "movie",
@@ -213,7 +213,7 @@
       "id": "auto-hub-4-turkcekaynak",
       "name": "4. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/4.TurkceKaynak.js",
       "supportedTypes": [
         "movie",
@@ -228,7 +228,7 @@
       "id": "auto-hub-5-turkcekaynak",
       "name": "5. Yerli Kaynak",
       "description": "Sabit slot (turkish) — aktif kaynak active-config.json üzerinden otomatik yönetilir",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "filename": "slots/5.TurkceKaynak.js",
       "supportedTypes": [
         "movie",

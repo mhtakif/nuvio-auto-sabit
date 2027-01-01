@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T07:08:51.407Z",
+  "generatedAt": "2027-01-01T12:15:56.527Z",
   "publicDistRepo": "mhtakif/nuvio-auto-sabit",
   "quotas": {
     "strictTotal": 50,
@@ -42,15 +42,15 @@
   "poolOverrides": {},
   "emptySlots": {
     "movie": {
-      "quality1080p": 2,
+      "http4k": 1,
       "turkish": 10
     },
     "series": {
-      "quality1080p": 4,
+      "http4k": 3,
       "turkish": 10
     },
-    "totalMovieEmpty": 12,
-    "totalSeriesEmpty": 14
+    "totalMovieEmpty": 11,
+    "totalSeriesEmpty": 13
   },
   "pools": {
     "torrent4k": {
@@ -65,19 +65,20 @@
         "pipe",
         "peerflix",
         "omnistream",
-        "torrentclaw_2160p"
+        "viptorrent"
       ],
       "standbyIds": [
-        "viptorrent",
         "ilcorsaroviola",
-        "magnetar",
+        "torrentclaw_2160p",
         "guirepo_torrents"
       ],
       "quarantinedIds": [
         "freeclaw",
         "supreme"
       ],
-      "deadIds": []
+      "deadIds": [
+        "magnetar"
+      ]
     },
     "http4k": {
       "poolId": "http4k",
@@ -85,23 +86,22 @@
       "slotCount": 4,
       "movieTarget": 8,
       "seriesTarget": 8,
-      "coveredMovie": 8,
-      "coveredSeries": 8,
+      "coveredMovie": 7,
+      "coveredSeries": 5,
       "activeIds": [
         "mhta_4k__mhta_4k_111477",
         "mhta_4k__mhta_ai_cuebox",
-        "hdhub",
+        "mhta_4k__mhta_ai_thugtv_film4k",
         "hs_sootio"
       ],
       "standbyIds": [
-        "mhta_4k__mhta_ai_thugtv_film4k",
         "mhta_4k__mhta_4k_bikiniflix",
         "mhta_4k__mhta_ai_vumeto",
-        "phuanh_4k__movy",
         "webstreamr_masoko",
+        "hdhub",
         "mhta_4k__mhta_4k_sweetfox",
         "mhta_4k__mhta_ai_pencarimovie",
-        "sa7ani_cb__dahmermovies",
+        "phuanh_4k__movy",
         "sa7ani_cb__dahmermovies_tv",
         "notorrent"
       ],
@@ -133,6 +133,7 @@
       ],
       "deadIds": [
         "mhta_4k__mhta_ai_candlestream",
+        "sa7ani_cb__dahmermovies",
         "nuvio_aio__uhdmovies",
         "nuvio_aio__1shows",
         "yoruix_4k__uhdmovies",
@@ -147,14 +148,14 @@
       "slotCount": 2,
       "movieTarget": 6,
       "seriesTarget": 6,
-      "coveredMovie": 4,
-      "coveredSeries": 2,
+      "coveredMovie": 6,
+      "coveredSeries": 6,
       "activeIds": [
         "bigbull_premium",
-        "auto_scraper"
+        "phuanh_direct__movy"
       ],
       "standbyIds": [
-        "phuanh_direct__movy"
+        "auto_scraper"
       ],
       "quarantinedIds": [
         "phuanh_direct__flystream",
@@ -238,11 +239,11 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 10,
-        "seriesMaxStreams": 6
+        "movieMaxStreams": 7,
+        "seriesMaxStreams": 8
       },
       "telemetry": {
-        "effectiveMs": 927,
+        "effectiveMs": 2059,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -277,7 +278,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 250,
+        "effectiveMs": 224,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -310,11 +311,11 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 5,
-        "seriesMaxStreams": 2
+        "movieMaxStreams": 3,
+        "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 1380,
+        "effectiveMs": 1072,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -330,28 +331,35 @@
       "displayName": "4. Torrent Kaynak",
       "active": true,
       "source": {
-        "id": "torrentclaw_2160p",
-        "name": "TorrentClaw (2160p)",
+        "id": "viptorrent",
+        "name": "VipTorrent",
         "kind": "stremio",
-        "url": "https://addon.torrentclaw.com/api/stremio/eyJxdWFsaXR5IjoiMjE2MHAifQ/manifest.json",
-        "addonRoot": "https://addon.torrentclaw.com/api/stremio/eyJxdWFsaXR5IjoiMjE2MHAifQ",
-        "providerId": "torrentclaw_2160p",
+        "url": "https://viptorrent.nadan.cloud/manifest.json",
+        "addonRoot": "https://viptorrent.nadan.cloud",
+        "providerId": "viptorrent",
         "idPrefixes": [
-          "tt"
+          "tt",
+          "tmdb:",
+          "kitsu",
+          "viptorrent:",
+          "viptorrent_iptv_"
         ],
         "supportedTypes": [
           "movie",
-          "series"
+          "series",
+          "anime",
+          "tv",
+          "other"
         ]
       },
       "quotas": {
-        "movieMaxStreams": 2,
-        "seriesMaxStreams": 8
+        "movieMaxStreams": 7,
+        "seriesMaxStreams": 5
       },
       "telemetry": {
-        "effectiveMs": 885,
+        "effectiveMs": 1732,
         "speedSource": "runner_ip",
-        "moviePass": 1,
+        "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 2,
         "seriesTotal": 2,
@@ -384,7 +392,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1924,
+        "effectiveMs": 1070,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -428,7 +436,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 2361,
+        "effectiveMs": 1547,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -453,21 +461,17 @@
       "displayName": "3. HTTP Kaynak",
       "active": true,
       "source": {
-        "id": "hdhub",
-        "name": "HdHub",
-        "kind": "stremio",
-        "url": "https://hdhub.thevolecitor.qzz.io/eyJ0b3Jib3giOiJ1bnNldCIsInF1YWxpdGllcyI6IjIxNjBwIiwic29ydCI6ImRlc2MiLCJjYXRhbG9ncyI6IiIsImF1dGhfdG9rZW4iOiIxNzk5MzUwMjEwODQyLjZlMTI4ZDM5MjVkNWZiMWYyZDdjNWU5ZWE2OWM0NzEwIn0/manifest.json",
-        "addonRoot": "https://hdhub.thevolecitor.qzz.io/eyJ0b3Jib3giOiJ1bnNldCIsInF1YWxpdGllcyI6IjIxNjBwIiwic29ydCI6ImRlc2MiLCJjYXRhbG9ncyI6IiIsImF1dGhfdG9rZW4iOiIxNzk5MzUwMjEwODQyLjZlMTI4ZDM5MjVkNWZiMWYyZDdjNWU5ZWE2OWM0NzEwIn0",
-        "providerId": "hdhub",
+        "id": "mhta_4k__mhta_ai_thugtv_film4k",
+        "name": "MHTA · ThugTV Film 4K (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_thugtv_film4k.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_ai_thugtv_film4k",
         "idPrefixes": [
-          "tt",
-          "tmdb:",
-          "kitsu:"
+          "tt"
         ],
         "supportedTypes": [
-          "movie",
-          "series",
-          "hdhub"
+          "movie"
         ]
       },
       "quotas": {
@@ -475,21 +479,21 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 565,
+        "effectiveMs": 2168,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
-        "seriesPass": 2,
+        "seriesPass": 1,
         "seriesTotal": 2,
         "geoBlockedTrusted": false,
         "mediaProbe": {
           "status": "VERIFIED",
           "verified": true,
-          "realResolution": "4K",
-          "avgBitrateMbps": 16.18,
-          "durationSec": 3690.6,
-          "videoCodec": "hevc",
-          "audioCodec": "aac",
+          "realResolution": null,
+          "avgBitrateMbps": null,
+          "durationSec": 7200,
+          "videoCodec": "hls",
+          "audioCodec": null,
           "fake4k": false
         }
       }
@@ -517,11 +521,11 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 2,
+        "movieMaxStreams": 3,
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 830,
+        "effectiveMs": 1029,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -565,23 +569,14 @@
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 5835,
+        "effectiveMs": 6005,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
-        "seriesPass": 1,
+        "seriesPass": 0,
         "seriesTotal": 2,
-        "geoBlockedTrusted": false,
-        "mediaProbe": {
-          "status": "VERIFIED",
-          "verified": true,
-          "realResolution": "1080p",
-          "avgBitrateMbps": 13.44,
-          "durationSec": 3689.4,
-          "videoCodec": "hls",
-          "audioCodec": null,
-          "fake4k": false
-        }
+        "geoBlockedTrusted": true,
+        "mediaProbe": null
       }
     },
     "2.1080pKaynak": {
@@ -590,44 +585,39 @@
       "displayName": "2. Kaliteli Kaynak",
       "active": true,
       "source": {
-        "id": "auto_scraper",
-        "name": "Auto-Scraper",
-        "kind": "stremio",
-        "url": "https://vm-oracle.duckdns.org/manifest.json",
-        "addonRoot": "https://vm-oracle.duckdns.org",
-        "providerId": "auto_scraper",
+        "id": "phuanh_direct__movy",
+        "name": "Movy (Phuanh Direct Streams)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/phuanh004/direct-streams-providers/main/providers/movy.js",
+        "addonRoot": null,
+        "providerId": "phuanh_direct__movy",
         "idPrefixes": [
-          "tt",
-          "tmdb:",
-          "iptv:",
-          "strario:",
-          "kitsu:"
+          "tt"
         ],
         "supportedTypes": [
           "movie",
-          "series",
           "tv"
         ]
       },
       "quotas": {
-        "movieMaxStreams": 4,
+        "movieMaxStreams": 3,
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 1978,
+        "effectiveMs": 3406,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
-        "seriesPass": 1,
+        "seriesPass": 2,
         "seriesTotal": 2,
         "geoBlockedTrusted": false,
         "mediaProbe": {
           "status": "VERIFIED",
           "verified": true,
           "realResolution": "4K",
-          "avgBitrateMbps": 6.33,
-          "durationSec": 10144.2,
-          "videoCodec": "hevc",
+          "avgBitrateMbps": 8.96,
+          "durationSec": 10142.6,
+          "videoCodec": "h264",
           "audioCodec": "aac",
           "fake4k": false
         }
@@ -662,7 +652,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3487,
+        "effectiveMs": 4730,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
@@ -701,7 +691,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 4478,
+        "effectiveMs": 5375,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -749,7 +739,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3683,
+        "effectiveMs": 5566,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -797,7 +787,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3632,
+        "effectiveMs": 5063,
         "speedSource": "runner_ip",
         "moviePass": 1,
         "movieTotal": 2,
@@ -845,7 +835,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 5852,
+        "effectiveMs": 6641,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
