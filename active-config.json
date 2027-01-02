@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T06:40:13.687Z",
+  "generatedAt": "2027-01-02T11:10:57.014Z",
   "publicDistRepo": "mhtakif/nuvio-auto-sabit",
   "quotas": {
     "strictTotal": 50,
@@ -42,22 +42,19 @@
   "poolOverrides": {},
   "emptySlots": {
     "movie": {
-      "http4k": 3,
-      "quality1080p": 1,
       "turkish": 9
     },
     "series": {
-      "http4k": 7,
-      "quality1080p": 3,
+      "http4k": 3,
       "turkish": 11
     },
-    "totalMovieEmpty": 13,
-    "totalSeriesEmpty": 21
+    "totalMovieEmpty": 9,
+    "totalSeriesEmpty": 14
   },
   "pools": {
     "torrent4k": {
       "poolId": "torrent4k",
-      "activeCount": 4,
+      "activeCount": 3,
       "slotCount": 4,
       "movieTarget": 18,
       "seriesTarget": 18,
@@ -66,11 +63,11 @@
       "activeIds": [
         "pipe",
         "peerflix",
-        "omnistream",
-        "torrentclaw_2160p"
+        "omnistream"
       ],
       "standbyIds": [
         "viptorrent",
+        "torrentclaw_2160p",
         "ilcorsaroviola",
         "guirepo_torrents",
         "magnetar"
@@ -87,21 +84,23 @@
       "slotCount": 4,
       "movieTarget": 8,
       "seriesTarget": 8,
-      "coveredMovie": 5,
-      "coveredSeries": 1,
+      "coveredMovie": 8,
+      "coveredSeries": 5,
       "activeIds": [
+        "mhta_4k__mhta_resolver_beamcube",
+        "mhta_4k__mhta_resolver_punkflix",
         "mhta_4k__mhta_4k_111477",
-        "mhta_4k__mhta_ai_cuebox",
-        "mhta_4k__mhta_ai_thugtv_film4k",
-        "mhta_4k__mhta_ai_vumeto"
+        "mhta_4k__mhta_ai_cuebox"
       ],
       "standbyIds": [
+        "mhta_4k__mhta_ai_thugtv_film4k",
         "hdhub",
-        "mhta_4k__mhta_4k_bikiniflix",
-        "phuanh_4k__movy",
         "hs_sootio",
+        "mhta_4k__mhta_ai_candlestream",
+        "mhta_4k__mhta_4k_bikiniflix",
+        "mhta_4k__mhta_ai_vumeto",
+        "phuanh_4k__movy",
         "webstreamr_masoko",
-        "mhta_4k__mhta_ai_pencarimovie",
         "mhta_4k__mhta_4k_sweetfox",
         "sa7ani_cb__dahmermovies",
         "sa7ani_cb__dahmermovies_tv",
@@ -109,6 +108,7 @@
       ],
       "quarantinedIds": [
         "mhta_4k__mhta_ai_kingcine",
+        "mhta_4k__mhta_ai_pencarimovie",
         "sa7ani_cb__4khdhub",
         "sa7ani_cb__vegamovies",
         "sa7ani_cb__hdhub4u",
@@ -134,7 +134,6 @@
         "fenixflix"
       ],
       "deadIds": [
-        "mhta_4k__mhta_ai_candlestream",
         "nuvio_aio__uhdmovies",
         "nuvio_aio__1shows",
         "yoruix_4k__uhdmovies",
@@ -149,15 +148,13 @@
       "slotCount": 2,
       "movieTarget": 6,
       "seriesTarget": 6,
-      "coveredMovie": 5,
-      "coveredSeries": 3,
+      "coveredMovie": 6,
+      "coveredSeries": 6,
       "activeIds": [
         "bigbull_premium",
         "phuanh_direct__movy"
       ],
-      "standbyIds": [
-        "auto_scraper"
-      ],
+      "standbyIds": [],
       "quarantinedIds": [
         "phuanh_direct__flystream",
         "phuanh_direct__7movies",
@@ -168,7 +165,8 @@
         "yoruix_providers__uhdmovies",
         "yoruix_providers__moviesmod",
         "yoruix_providers__dahmermovies",
-        "yoruix_providers__streamflix"
+        "yoruix_providers__streamflix",
+        "auto_scraper"
       ]
     },
     "turkish": {
@@ -240,11 +238,11 @@
         ]
       },
       "quotas": {
-        "movieMaxStreams": 8,
-        "seriesMaxStreams": 6
+        "movieMaxStreams": 11,
+        "seriesMaxStreams": 12
       },
       "telemetry": {
-        "effectiveMs": 1869,
+        "effectiveMs": 781,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -276,10 +274,10 @@
       },
       "quotas": {
         "movieMaxStreams": 2,
-        "seriesMaxStreams": 1
+        "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 205,
+        "effectiveMs": 324,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -313,10 +311,10 @@
       },
       "quotas": {
         "movieMaxStreams": 5,
-        "seriesMaxStreams": 3
+        "seriesMaxStreams": 4
       },
       "telemetry": {
-        "effectiveMs": 1225,
+        "effectiveMs": 1417,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -330,41 +328,96 @@
       "slotId": "4.4kTorrentKaynak",
       "poolId": "torrent4k",
       "displayName": "4. Torrent Kaynak",
-      "active": true,
-      "source": {
-        "id": "torrentclaw_2160p",
-        "name": "TorrentClaw (2160p)",
-        "kind": "stremio",
-        "url": "https://addon.torrentclaw.com/api/stremio/eyJxdWFsaXR5IjoiMjE2MHAifQ/manifest.json",
-        "addonRoot": "https://addon.torrentclaw.com/api/stremio/eyJxdWFsaXR5IjoiMjE2MHAifQ",
-        "providerId": "torrentclaw_2160p",
-        "idPrefixes": [
-          "tt"
-        ],
-        "supportedTypes": [
-          "movie",
-          "series"
-        ]
-      },
+      "active": false,
+      "source": null,
       "quotas": {
-        "movieMaxStreams": 3,
-        "seriesMaxStreams": 8
+        "movieMaxStreams": 0,
+        "seriesMaxStreams": 0
       },
-      "telemetry": {
-        "effectiveMs": 1038,
-        "speedSource": "runner_ip",
-        "moviePass": 1,
-        "movieTotal": 2,
-        "seriesPass": 2,
-        "seriesTotal": 2,
-        "geoBlockedTrusted": false,
-        "mediaProbe": null
-      }
+      "reason": "hedef_dolu_pasif_yedek"
     },
     "1.4kHttpKaynak": {
       "slotId": "1.4kHttpKaynak",
       "poolId": "http4k",
       "displayName": "1. HTTP Kaynak",
+      "active": true,
+      "source": {
+        "id": "mhta_4k__mhta_resolver_beamcube",
+        "name": "MHTA · BeamCube (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_beamcube.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_resolver_beamcube",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie",
+          "tv"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 3,
+        "seriesMaxStreams": 3
+      },
+      "telemetry": {
+        "effectiveMs": 1392,
+        "speedSource": "runner_ip",
+        "moviePass": 0,
+        "movieTotal": 2,
+        "seriesPass": 0,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": true,
+        "mediaProbe": null
+      }
+    },
+    "2.4kHttpKaynak": {
+      "slotId": "2.4kHttpKaynak",
+      "poolId": "http4k",
+      "displayName": "2. HTTP Kaynak",
+      "active": true,
+      "source": {
+        "id": "mhta_4k__mhta_resolver_punkflix",
+        "name": "MHTA · Punkflix (MHTA 4K)",
+        "kind": "nuvio_js",
+        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_punkflix.js",
+        "addonRoot": null,
+        "providerId": "mhta_4k__mhta_resolver_punkflix",
+        "idPrefixes": [
+          "tt"
+        ],
+        "supportedTypes": [
+          "movie"
+        ]
+      },
+      "quotas": {
+        "movieMaxStreams": 2,
+        "seriesMaxStreams": 2
+      },
+      "telemetry": {
+        "effectiveMs": 1641,
+        "speedSource": "runner_ip",
+        "moviePass": 2,
+        "movieTotal": 2,
+        "seriesPass": 0,
+        "seriesTotal": 2,
+        "geoBlockedTrusted": false,
+        "mediaProbe": {
+          "status": "VERIFIED",
+          "verified": true,
+          "realResolution": "4K",
+          "avgBitrateMbps": 9.35,
+          "durationSec": 10144.1,
+          "videoCodec": "hls",
+          "audioCodec": null,
+          "fake4k": false
+        }
+      }
+    },
+    "3.4kHttpKaynak": {
+      "slotId": "3.4kHttpKaynak",
+      "poolId": "http4k",
+      "displayName": "3. HTTP Kaynak",
       "active": true,
       "source": {
         "id": "mhta_4k__mhta_4k_111477",
@@ -386,7 +439,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1278,
+        "effectiveMs": 1072,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -405,10 +458,10 @@
         }
       }
     },
-    "2.4kHttpKaynak": {
-      "slotId": "2.4kHttpKaynak",
+    "4.4kHttpKaynak": {
+      "slotId": "4.4kHttpKaynak",
       "poolId": "http4k",
-      "displayName": "2. HTTP Kaynak",
+      "displayName": "4. HTTP Kaynak",
       "active": true,
       "source": {
         "id": "mhta_4k__mhta_ai_cuebox",
@@ -430,7 +483,7 @@
         "seriesMaxStreams": 2
       },
       "telemetry": {
-        "effectiveMs": 1370,
+        "effectiveMs": 1520,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -445,93 +498,6 @@
           "durationSec": 10145,
           "videoCodec": "h264",
           "audioCodec": "aac",
-          "fake4k": false
-        }
-      }
-    },
-    "3.4kHttpKaynak": {
-      "slotId": "3.4kHttpKaynak",
-      "poolId": "http4k",
-      "displayName": "3. HTTP Kaynak",
-      "active": true,
-      "source": {
-        "id": "mhta_4k__mhta_ai_thugtv_film4k",
-        "name": "MHTA · ThugTV Film 4K (MHTA 4K)",
-        "kind": "nuvio_js",
-        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_thugtv_film4k.js",
-        "addonRoot": null,
-        "providerId": "mhta_4k__mhta_ai_thugtv_film4k",
-        "idPrefixes": [
-          "tt"
-        ],
-        "supportedTypes": [
-          "movie"
-        ]
-      },
-      "quotas": {
-        "movieMaxStreams": 2,
-        "seriesMaxStreams": 2
-      },
-      "telemetry": {
-        "effectiveMs": 2019,
-        "speedSource": "runner_ip",
-        "moviePass": 2,
-        "movieTotal": 2,
-        "seriesPass": 1,
-        "seriesTotal": 2,
-        "geoBlockedTrusted": false,
-        "mediaProbe": {
-          "status": "VERIFIED",
-          "verified": true,
-          "realResolution": null,
-          "avgBitrateMbps": null,
-          "durationSec": 7200,
-          "videoCodec": "hls",
-          "audioCodec": null,
-          "fake4k": false
-        }
-      }
-    },
-    "4.4kHttpKaynak": {
-      "slotId": "4.4kHttpKaynak",
-      "poolId": "http4k",
-      "displayName": "4. HTTP Kaynak",
-      "active": true,
-      "source": {
-        "id": "mhta_4k__mhta_ai_vumeto",
-        "name": "MHTA · Vumeto (MHTA 4K)",
-        "kind": "nuvio_js",
-        "url": "https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/ai_vumeto.js",
-        "addonRoot": null,
-        "providerId": "mhta_4k__mhta_ai_vumeto",
-        "idPrefixes": [
-          "tt"
-        ],
-        "supportedTypes": [
-          "movie",
-          "tv"
-        ]
-      },
-      "quotas": {
-        "movieMaxStreams": 2,
-        "seriesMaxStreams": 2
-      },
-      "telemetry": {
-        "effectiveMs": 2211,
-        "speedSource": "runner_ip",
-        "moviePass": 2,
-        "movieTotal": 2,
-        "seriesPass": 0,
-        "seriesTotal": 2,
-        "geoBlockedTrusted": false,
-        "mediaProbe": {
-          "status": "VERIFIED",
-          "verified": true,
-          "realResolution": null,
-          "avgBitrateMbps": null,
-          "durationSec": 10144.3,
-          "videoCodec": "hls",
-          "audioCodec": null,
           "fake4k": false
         }
       }
@@ -558,7 +524,7 @@
       },
       "quotas": {
         "movieMaxStreams": 3,
-        "seriesMaxStreams": 4
+        "seriesMaxStreams": 3
       },
       "telemetry": {
         "effectiveMs": 6002,
@@ -596,19 +562,19 @@
         "seriesMaxStreams": 3
       },
       "telemetry": {
-        "effectiveMs": 1208,
+        "effectiveMs": 1859,
         "speedSource": "runner_ip",
-        "moviePass": 1,
+        "moviePass": 2,
         "movieTotal": 2,
-        "seriesPass": 0,
+        "seriesPass": 2,
         "seriesTotal": 2,
         "geoBlockedTrusted": false,
         "mediaProbe": {
           "status": "VERIFIED",
           "verified": true,
           "realResolution": "4K",
-          "avgBitrateMbps": 0.31,
-          "durationSec": 9948,
+          "avgBitrateMbps": 8.96,
+          "durationSec": 10142.6,
           "videoCodec": "h264",
           "audioCodec": "aac",
           "fake4k": false
@@ -644,7 +610,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 3607,
+        "effectiveMs": 3291,
         "speedSource": "runner_ip",
         "moviePass": 0,
         "movieTotal": 2,
@@ -683,7 +649,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 5174,
+        "effectiveMs": 5048,
         "speedSource": "runner_ip",
         "moviePass": 2,
         "movieTotal": 2,
@@ -731,9 +697,9 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 4400,
+        "effectiveMs": 4519,
         "speedSource": "runner_ip",
-        "moviePass": 1,
+        "moviePass": 2,
         "movieTotal": 2,
         "seriesPass": 0,
         "seriesTotal": 2,
@@ -779,7 +745,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 5282,
+        "effectiveMs": 5078,
         "speedSource": "runner_ip",
         "moviePass": 1,
         "movieTotal": 2,
@@ -827,7 +793,7 @@
         "trDubAudioSeries": 2
       },
       "telemetry": {
-        "effectiveMs": 4752,
+        "effectiveMs": 4724,
         "speedSource": "runner_ip",
         "moviePass": 1,
         "movieTotal": 2,
