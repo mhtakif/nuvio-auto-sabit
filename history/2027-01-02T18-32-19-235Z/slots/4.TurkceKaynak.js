@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 2. Kaliteli Kaynak (2.1080pKaynak)
+// Sabit Slot Calistirici — 4. Yerli Kaynak (4.TurkceKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "2.1080pKaynak";
-  var DISPLAY_NAME = "2. Kaliteli Kaynak";
-  var POOL_ID = "quality1080p";
+  var SLOT_ID = "4.TurkceKaynak";
+  var DISPLAY_NAME = "4. Yerli Kaynak";
+  var POOL_ID = "turkish";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"2.1080pKaynak","poolId":"quality1080p","displayName":"2. Kaliteli Kaynak","active":true,"source":{"id":"auto_scraper","name":"Auto-Scraper","kind":"stremio","url":"https://vm-oracle.duckdns.org/manifest.json","addonRoot":"https://vm-oracle.duckdns.org","providerId":"auto_scraper","idPrefixes":["tt","tmdb:","iptv:","strario:","kitsu:"],"supportedTypes":["movie","series","tv"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":3},"telemetry":{"effectiveMs":2395,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"4K","avgBitrateMbps":6.33,"durationSec":10144.2,"videoCodec":"hevc","audioCodec":"aac","fake4k":false}}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"4.TurkceKaynak","poolId":"turkish","displayName":"4. Yerli Kaynak","active":false,"source":null,"quotas":{"movieMaxStreams":0,"seriesMaxStreams":0},"reason":"uygun_kaynak_yok"}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);

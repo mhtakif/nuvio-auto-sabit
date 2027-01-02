@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 4. HTTP Kaynak (4.4kHttpKaynak)
+// Sabit Slot Calistirici — 1. Torrent Kaynak (1.4kTorrentKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "4.4kHttpKaynak";
-  var DISPLAY_NAME = "4. HTTP Kaynak";
-  var POOL_ID = "http4k";
+  var SLOT_ID = "1.4kTorrentKaynak";
+  var DISPLAY_NAME = "1. Torrent Kaynak";
+  var POOL_ID = "torrent4k";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"4.4kHttpKaynak","poolId":"http4k","displayName":"4. HTTP Kaynak","active":true,"source":{"id":"mhta_4k__mhta_4k_bikiniflix","name":"MHTA · Bikiniflix (MHTA 4K)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/mhta_4k_bikiniflix.js","addonRoot":null,"providerId":"mhta_4k__mhta_4k_bikiniflix","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":2,"seriesMaxStreams":2},"telemetry":{"effectiveMs":3439,"speedSource":"runner_ip","moviePass":1,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"4K","avgBitrateMbps":23.33,"durationSec":10144.2,"videoCodec":"hls","audioCodec":null,"fake4k":false}}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"1.4kTorrentKaynak","poolId":"torrent4k","displayName":"1. Torrent Kaynak","active":true,"source":{"id":"pipe","name":"Pipe","kind":"stremio","url":"https://pipe.boringways.workers.dev/manifest.json","addonRoot":"https://pipe.boringways.workers.dev","providerId":"pipe","idPrefixes":["tt","kitsu"],"supportedTypes":["movie","series","anime"]},"quotas":{"movieMaxStreams":12,"seriesMaxStreams":7},"telemetry":{"effectiveMs":2032,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":null}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);

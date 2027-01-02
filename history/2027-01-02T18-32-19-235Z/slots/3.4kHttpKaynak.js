@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 4. Yerli Kaynak (4.TurkceKaynak)
+// Sabit Slot Calistirici — 3. HTTP Kaynak (3.4kHttpKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "4.TurkceKaynak";
-  var DISPLAY_NAME = "4. Yerli Kaynak";
-  var POOL_ID = "turkish";
+  var SLOT_ID = "3.4kHttpKaynak";
+  var DISPLAY_NAME = "3. HTTP Kaynak";
+  var POOL_ID = "http4k";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"4.TurkceKaynak","poolId":"turkish","displayName":"4. Yerli Kaynak","active":true,"source":{"id":"bigbull_tr__hdfilmcehennemi2","name":"HDFilmCehennemi2 (BigBull TR)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdfilmcehennemi2.js","addonRoot":null,"providerId":"bigbull_tr__hdfilmcehennemi2","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":5,"seriesMaxStreams":5,"trHighQualityMovie":3,"trDubAudioMovie":2,"trHighQualitySeries":3,"trDubAudioSeries":2},"telemetry":{"effectiveMs":4388,"speedSource":"runner_ip","moviePass":1,"movieTotal":2,"seriesPass":0,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"1080p","avgBitrateMbps":4,"durationSec":10144.7,"videoCodec":"hls","audioCodec":null,"fake4k":false}}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"3.4kHttpKaynak","poolId":"http4k","displayName":"3. HTTP Kaynak","active":true,"source":{"id":"mhta_4k__mhta_4k_111477","name":"MHTA · 111477 (MHTA 4K)","kind":"nuvio_js","url":"https://raw.githubusercontent.com/mhtakif/nuvio-mhta-4k/main/providers/mhta_4k_111477.js","addonRoot":null,"providerId":"mhta_4k__mhta_4k_111477","idPrefixes":["tt"],"supportedTypes":["movie","tv"]},"quotas":{"movieMaxStreams":2,"seriesMaxStreams":2},"telemetry":{"effectiveMs":1088,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"GEO_OR_CF_BLOCKED","verified":false,"realResolution":null,"avgBitrateMbps":null,"durationSec":null,"videoCodec":null,"audioCodec":null,"fake4k":false}}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
