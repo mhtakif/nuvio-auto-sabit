@@ -1,86 +1,86 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T00:15:55.492Z",
+  "generatedAt": "2027-01-02T06:40:13.687Z",
   "fileCount": 20,
   "files": {
     "active-config.json": {
-      "sha256": "7134fad546d70eb754a88401b8ad417a64d41b7b2c1169709d133b5fe08efeeb",
-      "bytes": 23012
+      "sha256": "75db81cc73fb9c164b83ac88b59f65700ecf92809007ec93725dd8e27f142f6b",
+      "bytes": 22557
     },
     "fallback-config.json": {
-      "sha256": "7134fad546d70eb754a88401b8ad417a64d41b7b2c1169709d133b5fe08efeeb",
-      "bytes": 23012
+      "sha256": "75db81cc73fb9c164b83ac88b59f65700ecf92809007ec93725dd8e27f142f6b",
+      "bytes": 22557
     },
     "manifest.json": {
-      "sha256": "b9d180bccc7f3c85ca505cb239ef725bb99df9aef01a21efd16c003ac2c9e98f",
+      "sha256": "c9bb9b7eb5db84bcaec89623b30b8cf64146cef24fa3fa4c7d89c4fa8b642da8",
       "bytes": 6468
     },
     "quarantine-report.md": {
-      "sha256": "0d42ba52886d2e8ae8aa7ccee1e7485397763dbd7b16abc69c8ea541c317fbd2",
-      "bytes": 8361
+      "sha256": "b696a941b9c2d0d4e166927286777e070c39d33b91f3d92102fff170c6dad22d",
+      "bytes": 8470
     },
     "runtime-bundle.json": {
-      "sha256": "bb3a32d71a875fbb5699545b828fa21a18132bb68a50a58c58c614e6828f28a0",
-      "bytes": 790315
+      "sha256": "364c742d536825383cd580742b32abed1f795a92e890f66645bc94507ca68ab9",
+      "bytes": 836678
     },
     "slots/1.1080pKaynak.js": {
-      "sha256": "dca91fc48dd13bfabe6f9d59ab692dc6585c7af806a5896374af58f1e1c67992",
+      "sha256": "dc7ebbd624393298fa3af99ca559015bd996e914ddd572340977da94dd2e29ed",
       "bytes": 31960
     },
     "slots/1.4kHttpKaynak.js": {
-      "sha256": "82d03d0ef4da549ee0ec9bad89f1575b691d2d1d7f2137fd785115633a52e582",
+      "sha256": "d6e445c2aa42ebef9f665174c060cf9c7f63d280332bafdf14612fc85eb8dc6d",
       "bytes": 32109
     },
     "slots/1.4kTorrentKaynak.js": {
-      "sha256": "6b91dddc708a2197f0df0ca9113d395ff6803532dc54d63ff4139234235fea42",
+      "sha256": "3bfbd80db054f24bf5828bb11d5128a303136e19a1dc28188ba3deb28f1469f6",
       "bytes": 31931
     },
     "slots/1.TurkceKaynak.js": {
-      "sha256": "6c9a4f53af5c27161036b334868a4f71dcadebe9fcb13cd0e27ad1d911d6bd2b",
+      "sha256": "d898ea258e0d9249556cd94ce76115f51261c623d03c21d27dc646ba7bdfe113",
       "bytes": 32043
     },
     "slots/2.1080pKaynak.js": {
-      "sha256": "ba5bc7df031b7faba5d2564fec35e68011b425918a963963ac72465e9c83e8f6",
-      "bytes": 32118
+      "sha256": "17806b5ad30f109224ca0d2edafafe2c305d61185893cb4807dc4c07f3231ddd",
+      "bytes": 32122
     },
     "slots/2.4kHttpKaynak.js": {
-      "sha256": "27e565e977d8157b3e201283f8641280da24af02b8145110c52f4af61fae2c14",
+      "sha256": "c71173b89387332489d3a79821e8424bcbde1a2a8593dfac3d6235e8c3c9ec3d",
       "bytes": 32098
     },
     "slots/2.4kTorrentKaynak.js": {
-      "sha256": "ca244349f9b1f856b0d704aafd7db787cb1282f446a3df38629d7014b95a7e23",
+      "sha256": "8252fd7c8b28355c9af55563e9be7a6a08735d5acad36eccee5785986c3ec378",
       "bytes": 31896
     },
     "slots/2.TurkceKaynak.js": {
-      "sha256": "2b6e6618b0f2c930e9bc140dd341fa2d8ede63202b90ba8a3ab3b881ff913d3a",
+      "sha256": "c9dd0a36e1bba863606c83143e5aac5e8a787c16d8a132b6560cb7a851163d41",
       "bytes": 32214
     },
     "slots/3.4kHttpKaynak.js": {
-      "sha256": "4cdcf52e52a7a3139bc0ae32e9aafd566dda2956d7fc740094ce8ef5d345ee10",
-      "bytes": 32406
+      "sha256": "f3821ce8ce0512937eb71cfd6f2a7688829e051f304ac0806c89773660dd2eee",
+      "bytes": 32119
     },
     "slots/3.4kTorrentKaynak.js": {
-      "sha256": "889913c8a98caef7a547344e36e0165ceb29a5c0bc6109a7b8de57158db31fda",
+      "sha256": "f2381e8f269691a15c13ddb3eb0f82b5a7741a4cbf987db1b48ca7e3a5ebe208",
       "bytes": 31953
     },
     "slots/3.TurkceKaynak.js": {
-      "sha256": "7d83f12e72155afc942a95c85e020b66b44623aac1140bc5c4fe485e3cdc4be4",
+      "sha256": "e274c8b9b514f52882d11bba058ccf8331249e00d143180e6a2a9e8a1e3b69b7",
       "bytes": 32203
     },
     "slots/4.4kHttpKaynak.js": {
-      "sha256": "dd84122243ee3b49cc059f3b2f91025af9b0cb200386f0eb60ebc16e9e98f611",
-      "bytes": 32120
+      "sha256": "7be17457f42969c1d7b34f13c1334cbdfd208efdd49f18d9400de6ecee594cbd",
+      "bytes": 32098
     },
     "slots/4.4kTorrentKaynak.js": {
-      "sha256": "0dd330305e28fcb4a9e130431006d4f6a0b1b1d2942d3a503f9048ca7ba12eeb",
-      "bytes": 31993
+      "sha256": "2f7edf72ef65af4ca53e0b2174e4ba4dddcc860dd29205092cc4edb9255039cb",
+      "bytes": 32022
     },
     "slots/4.TurkceKaynak.js": {
-      "sha256": "f0f37c6b4bc689e93f2feb6387809895f68ec8deaaed34c164910310e07e462f",
+      "sha256": "30ab961d64242d35a7ab6eac8cbf30978be4d08f1eb35e2872c358cdf96440ed",
       "bytes": 32223
     },
     "slots/5.TurkceKaynak.js": {
-      "sha256": "12d1caca0b3a4a77b2ce3fd1bed2892b20ce83ed38a991947fda2c3b8fdc828d",
+      "sha256": "e4b745c735982d436292a6b1f86a1ce83997061d51e804a076041198aeadc9c0",
       "bytes": 32199
     }
   }
