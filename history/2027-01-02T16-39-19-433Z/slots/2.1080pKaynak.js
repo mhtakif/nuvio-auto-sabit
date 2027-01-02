@@ -1,16 +1,16 @@
-// Sabit Slot Calistirici — 3. HTTP Kaynak (3.4kHttpKaynak)
+// Sabit Slot Calistirici — 2. Kaliteli Kaynak (2.1080pKaynak)
 // QuickJS & Hermes uyumlu · Sifir setTimeout · Guncelleme gerektirmez
 (function(globalScope) {
   "use strict";
 
-  var SLOT_ID = "3.4kHttpKaynak";
-  var DISPLAY_NAME = "3. HTTP Kaynak";
-  var POOL_ID = "http4k";
+  var SLOT_ID = "2.1080pKaynak";
+  var DISPLAY_NAME = "2. Kaliteli Kaynak";
+  var POOL_ID = "quality1080p";
   var ACTIVE_CONFIG_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/active-config.json";
   var RUNTIME_BUNDLE_URL = "https://raw.githubusercontent.com/mhtakif/nuvio-auto-sabit/main/runtime-bundle.json";
   var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"3.4kHttpKaynak","poolId":"http4k","displayName":"3. HTTP Kaynak","active":true,"source":{"id":"hdhub","name":"HdHub","kind":"stremio","url":"https://hdhub.thevolecitor.qzz.io/eyJ0b3Jib3giOiJ1bnNldCIsInF1YWxpdGllcyI6IjIxNjBwIiwic29ydCI6ImRlc2MiLCJjYXRhbG9ncyI6IiIsImF1dGhfdG9rZW4iOiIxNzk5MzUwMjEwODQyLjZlMTI4ZDM5MjVkNWZiMWYyZDdjNWU5ZWE2OWM0NzEwIn0/manifest.json","addonRoot":"https://hdhub.thevolecitor.qzz.io/eyJ0b3Jib3giOiJ1bnNldCIsInF1YWxpdGllcyI6IjIxNjBwIiwic29ydCI6ImRlc2MiLCJjYXRhbG9ncyI6IiIsImF1dGhfdG9rZW4iOiIxNzk5MzUwMjEwODQyLjZlMTI4ZDM5MjVkNWZiMWYyZDdjNWU5ZWE2OWM0NzEwIn0","providerId":"hdhub","idPrefixes":["tt","tmdb:","kitsu:"],"supportedTypes":["movie","series","hdhub"]},"quotas":{"movieMaxStreams":2,"seriesMaxStreams":2},"telemetry":{"effectiveMs":484,"speedSource":"runner_ip","moviePass":1,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"4K","avgBitrateMbps":18.37,"durationSec":3691.6,"videoCodec":"hevc","audioCodec":"eac3","fake4k":false}}}};
+  var FALLBACK = {"scoring":{"dolbyVision":100,"hdr":60,"res4k":50,"remux":40,"res1080p":20,"gbMultiplier":2,"unknownSize4kVirtualGb":15,"minSeeders":3,"lowSeederThreshold":10,"lowSeederPenalty":-65,"seederWeight":35,"zeroSeederPenalty":-500},"resolutions":{"allow4k":true,"allow1080p":true,"allow720p":false,"autoFallback720p":true},"poolOverrides":{},"slot":{"slotId":"2.1080pKaynak","poolId":"quality1080p","displayName":"2. Kaliteli Kaynak","active":true,"source":{"id":"auto_scraper","name":"Auto-Scraper","kind":"stremio","url":"https://vm-oracle.duckdns.org/manifest.json","addonRoot":"https://vm-oracle.duckdns.org","providerId":"auto_scraper","idPrefixes":["tt","tmdb:","iptv:","strario:","kitsu:"],"supportedTypes":["movie","series","tv"]},"quotas":{"movieMaxStreams":3,"seriesMaxStreams":3},"telemetry":{"effectiveMs":752,"speedSource":"runner_ip","moviePass":2,"movieTotal":2,"seriesPass":2,"seriesTotal":2,"geoBlockedTrusted":false,"mediaProbe":{"status":"VERIFIED","verified":true,"realResolution":"1080p","avgBitrateMbps":5,"durationSec":10143.5,"videoCodec":"hls","audioCodec":"aac","fake4k":false}}}};
 
   function fetchJsonSafe(url, headers) {
     if (typeof fetch !== "function") return Promise.resolve(null);
